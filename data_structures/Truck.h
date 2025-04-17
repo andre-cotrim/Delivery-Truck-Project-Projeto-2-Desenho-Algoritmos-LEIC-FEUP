@@ -1,7 +1,3 @@
-//
-// Created by Miguel Souto on 17/04/2025.
-//
-
 #ifndef TRUCK_H
 #define TRUCK_H
 #include <list>
@@ -16,15 +12,18 @@ class Truck {
 
     private:
         double maxWeight;
-        double currWeight;
+        double currWeight=0;
+        int numPallets;
         std::list<pallet> pallets;
 
     public:
-        Truck(double maxWeight, double currWeight);
+        Truck() : maxWeight(0), currWeight(0), numPallets(0), pallets({}) {}
+        Truck(double maxWeight, int numPallets);
         bool add(pallet p);
         bool remove(int id);
         void reset();
         pallet pop_back();
+        //fazer funçoes para currentweight
 
 };
 
