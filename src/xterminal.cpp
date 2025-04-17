@@ -1,25 +1,8 @@
-#ifndef TERMINAL
-#define TERMINAL
 #include <iostream>
 #include <fstream>
 #include <sstream>
-#include "../data_structures/Graph.h"
-#include "driving.h"
-#include "driving-walking.h"
 using namespace std;
 
-/**
- * @brief Parses user input to specify nodes and segments to avoid, and an optional node to include.
- *
- * This function allows the user to define nodes and edges to avoid in a driving route. Additionally,
- * the user can specify an important node that must be included in the path. It then calls
- * `drivingRestricted()` to compute the restricted route.
- *
- * @tparam T The type of the vertex identifiers.
- * @param g Pointer to the graph containing the route information.
- * @param source The source vertex for the route.
- * @param destination The destination vertex for the route.
- */
 template <class T>
 void parseDriving(Graph<T> *g, int source, int destination){
     Vertex<T> *avoidNode, *avoidEdgeOrig, *avoidEdgeDest;
@@ -67,17 +50,6 @@ void parseDriving(Graph<T> *g, int source, int destination){
     drivingRestricted(g,source,includeNode,destination);
 }
 
-/**
- * @brief Parses user input for route planning with both driving and walking considerations.
- *
- * This function allows the user to specify the maximum walking time, nodes to avoid,
- * and segments to avoid. It then updates the graph accordingly.
- *
- * @tparam T The type of the vertex identifiers.
- * @param g Pointer to the graph containing the route information.
- * @param source The source vertex.
- * @param destination The destination vertex.
- */
 template <class T>
 void parseDrivingWalking(Graph<T> *g, int source, int destination){
     double maxTimeWalk;
@@ -124,18 +96,6 @@ void parseDrivingWalking(Graph<T> *g, int source, int destination){
     computeDrivingWalking(g, source, destination, maxTimeWalk);
 }
 
-/**
- * @brief Computes the driving and walking route based on user input.
- *
- * @tparam T The type of the vertex identifiers.
- * @param g Pointer to the graph.
- * @param source The source vertex.
- * @param destination The destination vertex.
- * @param maxTimeWalk The maximum walking time allowed.
- *
- * Time complexity O(max(d[dest])(V + E) log V)
- * where max(d[end]) is the maximum distance from the origin to the end/dest)
- */
 template <class T>
 void computeDrivingWalking(Graph<T> *g, int source, int destination, double maxTimeWalk){
     parkingVertex<T>* result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
@@ -158,15 +118,7 @@ void computeDrivingWalking(Graph<T> *g, int source, int destination, double maxT
         printDrivingWalking(result, destination,"2");
     }
 }
-/**
- * @brief Handles user input for route planning and executes the chosen mode.
- *
- * This function presents a menu to the user, allowing them to choose between different route planning modes.
- * It then collects the source and destination inputs and calls the appropriate function based on the selected mode.
- *
- * @tparam T The type of the vertex identifiers.
- * @param g Pointer to the graph containing the route information.
- */
+
 template <class T>
 void inputMode(Graph<T> *g) {
     string routePlaning,mode;
@@ -194,17 +146,6 @@ void inputMode(Graph<T> *g) {
     }
 }
 
-/**
- * @brief Processes batch mode input from a file and executes the chosen route planning mode.
- *
- * This function reads input from a file, processes the data, and executes the appropriate route planning function.
- *
- * @tparam T The type of the vertex identifiers.
- * @param g Pointer to the graph.
- * @param routePlaning The route planning mode.
- * @param filepath The path to the input file.
- * @return True if the batch mode execution is successful.
- */
 template <class T>
 bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
     char ignore;
@@ -368,14 +309,6 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
     return 0;
 }
 
-/**
- * @brief Escolhe o modo de execução do programa (input ou batch mode).
- *
- * @tparam T O tipo de dados usado no grafo.
- * @param g Ponteiro para o grafo que será utilizado.
- * @param routePlaning Define o modo de execução: "input" para modo interativo, qualquer outro valor para batch mode.
- * @param filepath Caminho do arquivo a ser usado no modo batch.
- */
 template <class T>
 void terminal(Graph<T> *g, string routePlaning, string filepath){
     if (routePlaning == "input") {
@@ -383,5 +316,3 @@ void terminal(Graph<T> *g, string routePlaning, string filepath){
     }
     else batchmode(g, routePlaning, filepath);
  }
-
-#endif

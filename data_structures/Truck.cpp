@@ -2,7 +2,7 @@
 // Created by Miguel Souto on 17/04/2025.
 //
 
-#include "truck.h"
+#include "Truck.h"
 
 Truck::Truck(double maxWeight, double currWeight) :
     maxWeight(maxWeight),
