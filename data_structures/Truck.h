@@ -19,12 +19,14 @@ class Truck {
     public:
         Truck() : maxWeight(0), currWeight(0), numPallets(0), pallets({}) {}
         Truck(double maxWeight, int numPallets);
+        double getCurrWeight() const;
+        double getMaxWeight() const;
+        std::list<pallet> getPallets() const;
         bool add(pallet p);
         bool remove(int id);
         void reset();
         pallet pop_back();
         //fazer funçoes para currentweight
-
 };
 
 #endif //TRUCK_H
