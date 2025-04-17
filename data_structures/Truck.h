@@ -20,12 +20,14 @@ class Truck {
         std::list<pallet> pallets;
 
     public:
-        Truck(double maxWeight, double currWeight);
+        Truck(double maxWeight);
+        double getCurrWeight() const;
+        double getMaxWeight() const;
+        std::list<pallet> getPallets() const;
         bool add(pallet p);
         bool remove(int id);
         void reset();
         pallet pop_back();
-
 };
 
 #endif //TRUCK_H
