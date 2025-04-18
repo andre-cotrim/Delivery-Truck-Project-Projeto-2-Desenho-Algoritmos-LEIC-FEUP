@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.26)
-project(Shortest-Distance-Project)
+project(Delivery-Truck-Project)
 
 set(CMAKE_CXX_STANDARD 14)
 set( CMAKE_BUILD_TYPE_TMP "${CMAKE_BUILD_TYPE}" )
@@ -11,14 +11,14 @@ include_directories(src)
 
 set( CMAKE_BUILD_TYPE ${CMAKE_BUILD_TYPE_TMP} )
 
-add_executable(Shortest-Distance-Project
+add_executable(Delivery-Truck-Project
         src/main.cpp
-        src/terminal.h
-        src/parse.h
-        data_structures/truck.h
-        data_structures/truck.cpp
+        src/xterminal.cpp
+        src/parse.cpp
+        data_structures/Truck.h
+        data_structures/Truck.cpp
 )
 #add_definitions(-D_ITERATOR_DEBUG_LEVEL=0)
 #set(CMAKE_CXX_FLAGS_DEBUG "/MDd")  # Para Debug
 #set(CMAKE_CXX_FLAGS_RELEASE "/MD") # Para Release
-target_link_libraries(Shortest-Distance-Project gtest gtest_main gmock gmock_main)
+target_link_libraries(Delivery-Truck-Project gtest gtest_main gmock gmock_main)

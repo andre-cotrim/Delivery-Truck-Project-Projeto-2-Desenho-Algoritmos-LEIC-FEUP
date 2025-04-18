@@ -1,13 +1,8 @@
-//
-// Created by Miguel Souto on 17/04/2025.
-//
-
 #include "Truck.h"
+#include <list>
 
-Truck::Truck(double maxWeight) :
-    maxWeight(maxWeight),
-    currWeight(0),
-    pallets({}) {}
+Truck::Truck(double maxWeight, int numPallets)
+    : maxWeight(maxWeight), currWeight(0), numPallets(numPallets), pallets({}) {}
 
 double Truck::getCurrWeight() const {
     return this->currWeight;
@@ -17,7 +12,7 @@ double Truck::getMaxWeight() const {
     return this->maxWeight;
 }
 
-std::list<pallet> Truck::getPallets() const {
+list<pallet> Truck::getPallets() const {
     return this->pallets;
 }
 

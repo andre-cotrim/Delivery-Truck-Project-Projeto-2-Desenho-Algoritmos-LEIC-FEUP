@@ -17,7 +17,7 @@ class Truck {
         std::list<pallet> pallets;
 
     public:
-        Truck() : maxWeight(0), currWeight(0), numPallets(0), pallets({}) {}
+        Truck() : maxWeight(0), currWeight(0), numPallets(0), pallets({}) {} //meter no cpp
         Truck(double maxWeight, int numPallets);
         double getCurrWeight() const;
         double getMaxWeight() const;
