@@ -13,10 +13,11 @@ set( CMAKE_BUILD_TYPE ${CMAKE_BUILD_TYPE_TMP} )
 
 add_executable(Delivery-Truck-Project
         src/main.cpp
-        src/xterminal.cpp
+        #src/xterminal.cpp
         src/parse.cpp
-        data_structures/Truck.h
         data_structures/Truck.cpp
+        data_structures/Truck.h
+        src/parse.h
 )
 #add_definitions(-D_ITERATOR_DEBUG_LEVEL=0)
 #set(CMAKE_CXX_FLAGS_DEBUG "/MDd")  # Para Debug

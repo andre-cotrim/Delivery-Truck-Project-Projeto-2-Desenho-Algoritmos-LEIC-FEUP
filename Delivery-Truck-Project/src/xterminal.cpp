@@ -1,3 +1,4 @@
+/*
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -316,3 +317,4 @@ void terminal(Graph<T> *g, string routePlaning, string filepath){
     }
     else batchmode(g, routePlaning, filepath);
  }
+ */

@@ -1,8 +1,6 @@
 #include <iostream>
-#include "parse.cpp"
+#include "parse.h"
 #include "../data_structures/Truck.h"
-using namespace std;
-
 
 void erromensage() {
     std::cerr << "Uso incorreto. O formato correto é:\n";
@@ -12,6 +10,7 @@ void erromensage() {
 }//ver melhor isto depois
 
 
+/*
 int main(int argc, char* argv[]) {
 
   if (argc != 3) {
@@ -19,7 +18,6 @@ int main(int argc, char* argv[]) {
         return  1;
   }
 
-  //meter no read.me
   string palletsFile,truckFile;
   palletsFile = "../data/" + string(argv[1]);
   truckFile = "../data/" + string(argv[2]);
@@ -32,5 +30,22 @@ int main(int argc, char* argv[]) {
   }
   //chamar restantes funçoes
   return 0;
+}*/
+
+//para teste
+int main(int argc, char* argv[]) {
+
+    std::string palletsFile,truckFile;
+    palletsFile = "../data/Pallets_01.csv";
+    truckFile = "../data/TrucksAndPallets_01.csv";
+
+    Truck truck;
+    //trocar ordem dps maybe
+    if(!parse(palletsFile,truckFile,&truck)){
+        std::cerr << "incapaz de ler os ficheiros de input" << std::endl;
+        return 1;
+    }
+    //chamar restantes funçoes
+    return 0;
 }
 
