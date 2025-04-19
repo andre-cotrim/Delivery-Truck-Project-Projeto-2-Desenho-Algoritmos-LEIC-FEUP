@@ -12,7 +12,7 @@ class Truck {
 
     private:
         double maxWeight;
-        double currWeight=0;
+        double currWeight;
         int numPallets;
         std::list<pallet> pallets;
 

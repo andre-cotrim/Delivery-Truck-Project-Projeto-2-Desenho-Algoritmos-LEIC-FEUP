@@ -12,7 +12,7 @@ double Truck::getMaxWeight() const {
     return this->maxWeight;
 }
 
-list<pallet> Truck::getPallets() const {
+std::list<pallet> Truck::getPallets() const {
     return this->pallets;
 }
 
