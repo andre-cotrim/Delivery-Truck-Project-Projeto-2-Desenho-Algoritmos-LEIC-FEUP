@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.26)
-project(Delivery-Truck-Project)
+project(.)
 
 set(CMAKE_CXX_STANDARD 14)
 set( CMAKE_BUILD_TYPE_TMP "${CMAKE_BUILD_TYPE}" )

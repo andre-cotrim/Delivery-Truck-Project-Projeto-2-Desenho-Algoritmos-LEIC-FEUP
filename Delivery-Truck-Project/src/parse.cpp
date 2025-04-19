@@ -56,7 +56,7 @@ bool parse(string palletsFile, string truckFile, Truck *truck) {
         _pallet.id = stoi(idStr);
         _pallet.weight = stod(weightStr);
         _pallet.profit = stod(profitStr);
-        if (!truck->add(_pallet)) {
+        if (!truck->add(g)) {
             cerr << "Erro ao adicionar o pallet ao caminhão." << endl;
            return false;
         }
