@@ -41,7 +41,7 @@ int main(int argc, char* argv[]) {
 
     Truck truck;
     //trocar ordem dps maybe
-    if(!parse(palletsFile,truckFile,&truck)){
+    if(!parse(palletsFile,truckFile, &truck)){
         std::cerr << "incapaz de ler os ficheiros de input" << std::endl;
         return 1;
     }
