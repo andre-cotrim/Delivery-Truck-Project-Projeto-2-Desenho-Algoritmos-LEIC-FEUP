@@ -55,6 +55,15 @@ int main(int argc, char* argv[]) {
         std::cerr << "incapaz de ler os ficheiros de input" << std::endl;
         return 1;
     }
+
+    int algorithmAproach;
+    std::cout << "Choose Algorithm Aproach:"<< std::endl;
+    std::cout << "1.Exhaustive (Brute-Force) Approach"<< std::endl;
+    std::cout << "2.Dynamic Programming Approach"<< std::endl;
+    std::cout << "3.Approximation Algorithms (Greedy Approach)"<< std::endl;
+    std::cout << "4.Integer Linear Programming Algorithm (ILP)"<< std::endl;
+    std::cin >> algorithmAproach;
+
     //chamar restantes funçoes
     return 0;
 }
