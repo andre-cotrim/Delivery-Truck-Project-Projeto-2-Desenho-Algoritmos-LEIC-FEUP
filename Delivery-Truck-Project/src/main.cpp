@@ -36,8 +36,18 @@ int main(int argc, char* argv[]) {
 int main(int argc, char* argv[]) {
 
     std::string palletsFile,truckFile;
-    palletsFile = "../data/Pallets_01.csv";
-    truckFile = "../data/TrucksAndPallets_01.csv";
+    palletsFile = "../data/a.csv";
+    truckFile = "../data/b.csv";
+
+    std::cout << "Caminho do ficheiro de paletes: " << palletsFile << std::endl;
+    std::cout << "Caminho do ficheiro de camiões: " << truckFile << std::endl;
+
+    /*std::cout << "Pallet File:";
+    std::cin >> palletsFile;
+    std::cout << "Truck File:";
+    std::cin >> truckFile;
+    palletsFile = "../data/a.csv" + palletsFile;
+    truckFile = "../data/b.csv" + truckFile;*/
 
     Truck truck;
     //trocar ordem dps maybe
