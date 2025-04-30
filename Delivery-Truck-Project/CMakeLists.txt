@@ -15,7 +15,6 @@ add_executable(Delivery-Truck-Project
         src/main.cpp
         #src/xterminal.cpp
         data_structures/Truck.h
-        src/parse.cpp
         src/parse.h
 )
 #add_definitions(-D_ITERATOR_DEBUG_LEVEL=0)

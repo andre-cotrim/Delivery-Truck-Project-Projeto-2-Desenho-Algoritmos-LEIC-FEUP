@@ -10,7 +10,7 @@ void erromensage() {
 }//ver melhor isto depois
 
 
-/*
+/* modo batch, acho que não e preciso
 int main(int argc, char* argv[]) {
 
   if (argc != 3) {
@@ -32,7 +32,7 @@ int main(int argc, char* argv[]) {
   return 0;
 }*/
 
-//para teste
+//modo input
 int main(int argc, char* argv[]) {
 
     std::string palletsFile,truckFile;
