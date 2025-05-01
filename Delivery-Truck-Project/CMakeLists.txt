@@ -20,4 +20,5 @@ add_executable(Delivery-Truck-Project
 #add_definitions(-D_ITERATOR_DEBUG_LEVEL=0)
 #set(CMAKE_CXX_FLAGS_DEBUG "/MDd")  # Para Debug
 #set(CMAKE_CXX_FLAGS_RELEASE "/MD") # Para Release
+
 target_link_libraries(Delivery-Truck-Project gtest gtest_main gmock gmock_main)

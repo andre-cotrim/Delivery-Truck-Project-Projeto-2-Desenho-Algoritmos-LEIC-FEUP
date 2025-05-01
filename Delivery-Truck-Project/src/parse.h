@@ -11,10 +11,9 @@ bool parse(std::string palletsFile, std::string truckFile, Truck *truck){
     std::ifstream input(truckFile);
 
     if (!input.is_open()) {
-        std::cerr << "Erro ao abrir o arquivo." << std::endl;
+        std::cerr << "Erro ao abrir o arquivo:" << truckFile << std::endl;
         return false;
     }
-
     std::string line;
     getline(input, line);
 
