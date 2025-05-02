@@ -1,6 +1,6 @@
 #include <iostream>
 #include "parse.h"
-#include "../data_structures/Truck.h"
+#include "../data_structures/truck.h"
 
 void erromensage() {
     std::cerr << "Uso incorreto. O formato correto é:\n";
@@ -45,7 +45,7 @@ int main(int argc, char* argv[]) {
     palletsFile = "../data/a.csv" + palletsFile;
     truckFile = "../data/b.csv" + truckFile;*/
 
-    Truck truck;
+    truck truck;
     //trocar ordem dps maybe
     if(!parse(palletsFile,truckFile, &truck)){
         std::cerr << "incapaz de ler os ficheiros de input" << std::endl;
