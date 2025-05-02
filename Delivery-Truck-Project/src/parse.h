@@ -7,7 +7,7 @@
 #include <iostream>
 #include "../data_structures/truck.h"
 
-bool parse(std::string palletsFile, std::string truckFile, truck *truck){
+bool parse(std::string palletsFile, std::string truckFile, Truck *truck, std::list<pallet>& pallets){
     std::ifstream input(truckFile);
 
     if (!input.is_open()) {
@@ -33,7 +33,7 @@ bool parse(std::string palletsFile, std::string truckFile, truck *truck){
         return false;
     }
 
-    *truck = truck(capacity); // confirmar
+    *truck = Truck(capacity); // confirmar
     input.close();
 
     input.open(palletsFile);
@@ -57,10 +57,7 @@ bool parse(std::string palletsFile, std::string truckFile, truck *truck){
         _pallet.id = stoi(idStr);
         _pallet.weight = stod(weightStr);
         _pallet.profit = stod(profitStr);
-        if (!truck->add(_pallet)) {
-            std::cerr << "Erro ao adicionar o pallet ao caminhão." << std::endl;
-            return false;
-        }
+        pallets.push_back(_pallet);
     }
     input.close();
     return true;

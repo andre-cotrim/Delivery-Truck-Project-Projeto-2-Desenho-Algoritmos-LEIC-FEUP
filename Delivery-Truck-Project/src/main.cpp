@@ -45,9 +45,10 @@ int main(int argc, char* argv[]) {
     palletsFile = "../data/a.csv" + palletsFile;
     truckFile = "../data/b.csv" + truckFile;*/
 
-    truck truck;
+    Truck truck;
+    std::list<pallet> pallets;
     //trocar ordem dps maybe
-    if(!parse(palletsFile,truckFile, &truck)){
+    if(!parse(palletsFile,truckFile, &truck, pallets)){
         std::cerr << "incapaz de ler os ficheiros de input" << std::endl;
         return 1;
     }
