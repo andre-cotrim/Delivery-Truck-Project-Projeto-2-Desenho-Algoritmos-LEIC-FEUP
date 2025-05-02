@@ -45,7 +45,7 @@ int main(int argc, char* argv[]) {
     palletsFile = "../data/a.csv" + palletsFile;
     truckFile = "../data/b.csv" + truckFile;*/
 
-    Truck truck;
+    Truck truck = Truck();
     std::list<pallet> pallets;
     //trocar ordem dps maybe
     if(!parse(palletsFile,truckFile, &truck, pallets)){
@@ -59,7 +59,7 @@ int main(int argc, char* argv[]) {
     std::cout << "2.Dynamic Programming Approach"<< std::endl;
     std::cout << "3.Approximation Algorithms (Greedy Approach)"<< std::endl;
     std::cout << "4.Integer Linear Programming Algorithm (ILP)"<< std::endl;
-    std::cin >> algorithmAproach;
+    // std::cin >> algorithmAproach;
 
     //chamar restantes funçoes
     return 0;

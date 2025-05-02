@@ -30,8 +30,8 @@ class Truck {
         //fazer funçoes para currentweight
 };
 
-//
-// /************************* Truck  **************************/
+
+/************************* Truck  **************************/
 //
 // Truck::Truck() : maxWeight(0), currWeight(0), currProfit(0), pallets({}) {};
 //

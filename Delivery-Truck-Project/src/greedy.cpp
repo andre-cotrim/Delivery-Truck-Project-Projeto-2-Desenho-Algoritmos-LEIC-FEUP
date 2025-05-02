@@ -34,37 +34,36 @@ double GreedyKnapsack(Truck& t, std::list<pallet>& pallets) {
     return t.getCurrProfit();
 }
 
+TEST(GREEDY_a, GREEDY_SUIT) {
 
-TEST(GREEDY_SUIT, GREEDY1) {
-    {
-        std::vector<double> values = {60, 100, 120};
-        std::vector<double> weights = {10, 20, 30};
+    std::vector<double> values = {60, 100, 120};
+    std::vector<double> weights = {10, 20, 30};
 
-        std::list<pallet> pallets;
-        // std::vector<double>::size_type
-        for(int i = 0; i < values.size(); i++) {
-            pallets.push_back({i, values[i], weights[i]});
-        }
-
-        Truck t = Truck(50);
-
-        EXPECT_NEAR(GreedyKnapsack(t, pallets), 160.0, 0.00001);
+    std::list<pallet> pallets;
+    // std::vector<double>::size_type
+    for(int i = 0; i < values.size(); i++) {
+        pallets.push_back({i, values[i], weights[i]});
     }
+
+    Truck t = Truck(50);
+
+    EXPECT_NEAR(GreedyKnapsack(t, pallets), 160.0, 0.00001);
+
 }
 
-TEST(GREEDY_SUIT, GREEDY2) {
-    {
-        std::vector<double> values = {10, 5, 15, 7, 6, 18, 3};
-        std::vector<double> weights = {2, 3, 5, 7, 1, 4, 1};
+TEST(GREEDY_b, GREEDY_SUIT) {
 
-        std::list<pallet> pallets;
-        // std::vector<double>::size_type
-        for(int i = 0; i < values.size(); i++) {
-            pallets.push_back({i, values[i], weights[i]});
-        }
+    std::vector<double> values = {10, 5, 15, 7, 6, 18, 3};
+    std::vector<double> weights = {2, 3, 5, 7, 1, 4, 1};
 
-        Truck t = Truck(15);
-
-        EXPECT_NEAR(GreedyKnapsack(t, pallets), 52.0, 0.00001);
+    std::list<pallet> pallets;
+    // std::vector<double>::size_type
+    for(int i = 0; i < values.size(); i++) {
+        pallets.push_back({i, values[i], weights[i]});
     }
+
+    Truck t = Truck(15);
+
+    EXPECT_NEAR(GreedyKnapsack(t, pallets), 52.0, 0.00001);
+
 }
