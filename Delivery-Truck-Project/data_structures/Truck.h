@@ -13,13 +13,14 @@ class Truck {
     private:
         double maxWeight;
         double currWeight;
-        int numPallets;
+        double currProfit;
         std::list<pallet> pallets;
 
     public:
-        Truck(): maxWeight(0), currWeight(0), numPallets(0), pallets({}) {};
-        Truck(double maxWeight, int numPallets);
+        Truck();
+        Truck(double maxWeight);
         double getCurrWeight() const;
+        double getCurrProfit() const;
         double getMaxWeight() const;
         std::list<pallet> getPallets() const;
         bool add(pallet p);
@@ -32,12 +33,17 @@ class Truck {
 
 /************************* Truck  **************************/
 
+Truck::Truck() : maxWeight(0), currWeight(0), currProfit(0), pallets({}) {};
 
-Truck::Truck(double maxWeight, int numPallets)
-    : maxWeight(maxWeight), currWeight(0), numPallets(numPallets), pallets({}) {}
+Truck::Truck(double maxWeight)
+    : maxWeight(maxWeight), currWeight(0), currProfit(0), pallets({}) {}
 
 double Truck::getCurrWeight() const {
     return this->currWeight;
+}
+
+double Truck::getCurrProfit() const {
+    return this->currProfit;
 }
 
 double Truck::getMaxWeight() const {
@@ -56,6 +62,7 @@ bool Truck::add(pallet p) {
     else {
         this->pallets.push_back(p);
         this->currWeight += p.weight;
+        this->currProfit += p.profit;
         return true;
     }
 }
@@ -71,6 +78,7 @@ bool Truck::remove(int id) {
 
     if(it != this->pallets.end()) {
         this->currWeight -= it->weight;
+        this->currProfit -= it->profit;
         this->pallets.erase(it);
         return true;
     }
@@ -88,6 +96,7 @@ void Truck::reset() {
 pallet Truck::pop_back() {
     pallet p = this->pallets.back();
     this->currWeight -= p.weight;
+    this->currProfit -= p.profit;
     this->pallets.pop_back();
     return p;
 }

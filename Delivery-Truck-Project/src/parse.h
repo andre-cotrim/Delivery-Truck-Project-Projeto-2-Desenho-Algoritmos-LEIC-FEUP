@@ -33,7 +33,7 @@ bool parse(std::string palletsFile, std::string truckFile, Truck *truck){
         return false;
     }
 
-    *truck = Truck(capacity,numPallets); // confirmar
+    *truck = Truck(capacity); // confirmar
     input.close();
 
     input.open(palletsFile);
