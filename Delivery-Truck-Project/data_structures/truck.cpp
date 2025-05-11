@@ -3,9 +3,7 @@
 
 /************************* Truck  **************************/
 
-Truck::Truck() : maxWeight(0), currWeight(0), currProfit(0), pallets({}) {};
-
-Truck::Truck(double maxWeight)
+Truck::Truck(const double maxWeight)
     : maxWeight(maxWeight), currWeight(0), currProfit(0), pallets({}) {}
 
 double Truck::getCurrWeight() const {
@@ -73,3 +71,35 @@ pallet Truck::pop_back() {
     this->pallets.pop_back();
     return p;
 }
+
+bool Truck::operator==(const Truck& t) const {
+    return this->currProfit == t.currProfit && this->pallets.size() == t.pallets.size() && this->currWeight == t.currWeight;
+}
+
+bool Truck::operator<(const Truck& t) const {
+    if(this->currProfit != t.currProfit) {
+        return this->currProfit < t.currProfit;
+    }
+    else if(this->pallets.size() != t.pallets.size()) {
+        return this->pallets.size() > t.pallets.size();
+    }
+    else if(this->currWeight != t.currWeight) {
+        return this->currWeight > t.currWeight;
+    }
+
+    return false;
+}
+
+bool Truck::operator>(const Truck& t) const {
+    return t < *this;
+}
+
+bool Truck::operator<=(const Truck& t) const {
+    return *this < t || *this == t;
+}
+
+bool Truck::operator>=(const Truck& t) const {
+    return *this > t || *this == t;
+}
+
+

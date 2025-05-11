@@ -17,8 +17,7 @@ class Truck {
         std::list<pallet> pallets;
 
     public:
-        Truck();
-        Truck(double maxWeight);
+        explicit Truck(double maxWeight);
         double getCurrWeight() const;
         double getCurrProfit() const;
         double getMaxWeight() const;
@@ -27,6 +26,11 @@ class Truck {
         bool remove(int id);
         void reset();
         pallet pop_back();
+        bool operator==(const Truck& t) const;
+        bool operator<(const Truck& t) const;
+        bool operator>(const Truck& t) const;
+        bool operator<=(const Truck& t) const;
+        bool operator>=(const Truck& t) const;
         //fazer funçoes para currentweight
 };
 
