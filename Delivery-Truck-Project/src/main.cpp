@@ -61,7 +61,15 @@ int main(int argc, char* argv[]) {
     std::cout << "4.Integer Linear Programming Algorithm (ILP)"<< std::endl;
     std::cin >> algorithmAproach;
 
-    //chamar restantes funçoes
+    /*if (algorithmAproach==1) {
+
+ }else if (algorithmAproach==2) {
+
+ }else if (algorithmAproach==3) {
+
+ }else if (algorithmAproach==4) {
+
+ }*/
     return 0;
 }
 
