@@ -2,6 +2,8 @@
 #include "parse.h"
 #include "../data_structures/Truck.h"
 #include "bruteForce.cpp"
+#include <chrono>
+#include <fstream>
 
 void erromensage() {
     std::cerr << "Uso incorreto. O formato correto é:\n";
@@ -38,8 +40,8 @@ int main(int argc, char* argv[]) {
 
     std::string palletsFile,truckFile;
     //ALTERAR PARA VOCES
-    palletsFile = "../data/a.csv";
-    truckFile = "../data/b.csv";
+    palletsFile = "../data/Pallets_01.csv";
+    truckFile = "../data/TruckAndPallets_01.csv";
     /*std::cout << "Pallet File:";
     std::cin >> palletsFile;
     std::cout << "Truck File:";
@@ -61,15 +63,40 @@ int main(int argc, char* argv[]) {
     std::cout << "2.Dynamic Programming Approach"<< std::endl;
     std::cout << "3.Approximation Algorithms (Greedy Approach)"<< std::endl;
     std::cout << "4.Integer Linear Programming Algorithm (ILP)"<< std::endl;
+    std::cout << "5.All"<< std::endl;
     std::cin >> algorithmAproach;
 
     if (algorithmAproach==1) {
-        knapsackBT(truck,pallets);
+
+        auto start = std::chrono::high_resolution_clock::now();
+
+        unsigned max = knapsackBT(truck,pallets);
+
+        auto end = std::chrono::high_resolution_clock::now();
+        std::chrono::duration<double> duration = end - start;
+
+        std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
+
+
+        std::ofstream outputFile("../output/output.csv", std::ios::app);
+        if (outputFile.is_open()) {
+            outputFile << "MaxValue, Time Execution(µs)" << std::endl;
+            outputFile << max << ", "
+                       << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()
+                        << std::endl;
+            outputFile.close();
+        } else {
+            std::cerr << "Failed to open output file." << std::endl;
+        }
+
      }/*else if (algorithmAproach==2) {
 
      }else if (algorithmAproach==3) {
 
      }else if (algorithmAproach==4) {
+
+     }
+     else if (algorithmAproach==5){
 
      }*/
     return 0;
