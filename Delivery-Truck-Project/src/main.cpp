@@ -1,6 +1,7 @@
 #include <iostream>
 #include "parse.h"
 #include "../data_structures/Truck.h"
+#include "bruteForce.cpp"
 
 void erromensage() {
     std::cerr << "Uso incorreto. O formato correto é:\n";
@@ -37,8 +38,8 @@ int main(int argc, char* argv[]) {
 
     std::string palletsFile,truckFile;
     //ALTERAR PARA VOCES
-    palletsFile = "data/a.csv";
-    truckFile = "data/b.csv";
+    palletsFile = "../data/a.csv";
+    truckFile = "../data/b.csv";
     /*std::cout << "Pallet File:";
     std::cin >> palletsFile;
     std::cout << "Truck File:";
@@ -47,8 +48,9 @@ int main(int argc, char* argv[]) {
     truckFile = "../data/b.csv" + truckFile;*/
 
     Truck truck;
+    std::list<pallet> pallets;
     //trocar ordem dps maybe
-    if(!parse(palletsFile,truckFile, &truck)){
+    if(!parse(palletsFile,truckFile, &truck,pallets)){
         std::cerr << "incapaz de ler os ficheiros de input" << std::endl;
         return 1;
     }
@@ -61,15 +63,15 @@ int main(int argc, char* argv[]) {
     std::cout << "4.Integer Linear Programming Algorithm (ILP)"<< std::endl;
     std::cin >> algorithmAproach;
 
-    /*if (algorithmAproach==1) {
+    if (algorithmAproach==1) {
+        knapsackBT(truck,pallets);
+     }/*else if (algorithmAproach==2) {
 
- }else if (algorithmAproach==2) {
+     }else if (algorithmAproach==3) {
 
- }else if (algorithmAproach==3) {
+     }else if (algorithmAproach==4) {
 
- }else if (algorithmAproach==4) {
-
- }*/
+     }*/
     return 0;
 }
 
