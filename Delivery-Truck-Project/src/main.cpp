@@ -66,6 +66,11 @@ int main(int argc, char* argv[]) {
     std::cout << "5.All"<< std::endl;
     std::cin >> algorithmAproach;
 
+
+    std::ofstream outputFile("../output/output.csv");
+    if (!outputFile.is_open()) {
+        std::cerr << "Failed to open output file." << std::endl;
+    }
     if (algorithmAproach==1) {
 
         auto start = std::chrono::high_resolution_clock::now();
@@ -74,20 +79,8 @@ int main(int argc, char* argv[]) {
 
         auto end = std::chrono::high_resolution_clock::now();
         std::chrono::duration<double> duration = end - start;
-
         std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-
-
-        std::ofstream outputFile("../output/output.csv", std::ios::app);
-        if (outputFile.is_open()) {
-            outputFile << "MaxValue, Time Execution(µs)" << std::endl;
-            outputFile << max << ", "
-                       << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()
-                        << std::endl;
-            outputFile.close();
-        } else {
-            std::cerr << "Failed to open output file." << std::endl;
-        }
+        outputFile << "MaxValue, Time Execution(µs)" << std::endl << max << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
      }/*else if (algorithmAproach==2) {
 
@@ -99,6 +92,7 @@ int main(int argc, char* argv[]) {
      else if (algorithmAproach==5){
 
      }*/
+    outputFile.close();
     return 0;
 }
 
