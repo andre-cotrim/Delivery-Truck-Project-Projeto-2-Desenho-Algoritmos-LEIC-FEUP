@@ -81,16 +81,17 @@ int main(int argc, char* argv[]) {
         auto end = std::chrono::high_resolution_clock::now();
         std::chrono::duration<double> duration = end - start;
         std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-        outputFile << "MaxValue, Time Execution(µs)" << std::endl << max << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+        outputFile << "Brute Force"<< std::endl << "MaxValue, Time Execution(µs)" << std::endl << max << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
-     }else if (algorithmAproach==2) {
+    }
+    else if (algorithmAproach==2) {
          std::vector<pallet> palletsVector(pallets.begin(), pallets.end());
          auto start = std::chrono::high_resolution_clock::now();
          unsigned max = knapsackDP(truck,palletsVector);
          auto end = std::chrono::high_resolution_clock::now();
          std::chrono::duration<double> duration = end - start;
          std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-         outputFile << "MaxValue, Time Execution(µs)" << std::endl << max << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+         outputFile << "Dynamic Programming"<< std::endl <<"MaxValue, Time Execution(µs)" << std::endl << max << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
      }/*else if (algorithmAproach==3) {
 
