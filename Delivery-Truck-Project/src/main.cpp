@@ -2,6 +2,7 @@
 #include "parse.h"
 #include "../data_structures/Truck.h"
 #include "bruteForce.cpp"
+#include "dynamicProg.cpp"
 #include <chrono>
 #include <fstream>
 
@@ -40,8 +41,8 @@ int main(int argc, char* argv[]) {
 
     std::string palletsFile,truckFile;
     //ALTERAR PARA VOCES
-    palletsFile = "../data/Pallets_01.csv";
-    truckFile = "../data/TruckAndPallets_01.csv";
+    palletsFile = "../data/Pallets_05.csv";
+    truckFile = "../data/TruckAndPallets_05.csv";
     /*std::cout << "Pallet File:";
     std::cin >> palletsFile;
     std::cout << "Truck File:";
@@ -82,9 +83,16 @@ int main(int argc, char* argv[]) {
         std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
         outputFile << "MaxValue, Time Execution(µs)" << std::endl << max << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
-     }/*else if (algorithmAproach==2) {
+     }else if (algorithmAproach==2) {
+         std::vector<pallet> palletsVector(pallets.begin(), pallets.end());
+         auto start = std::chrono::high_resolution_clock::now();
+         unsigned max = knapsackDP(truck,palletsVector);
+         auto end = std::chrono::high_resolution_clock::now();
+         std::chrono::duration<double> duration = end - start;
+         std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
+         outputFile << "MaxValue, Time Execution(µs)" << std::endl << max << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
-     }else if (algorithmAproach==3) {
+     }/*else if (algorithmAproach==3) {
 
      }else if (algorithmAproach==4) {
 

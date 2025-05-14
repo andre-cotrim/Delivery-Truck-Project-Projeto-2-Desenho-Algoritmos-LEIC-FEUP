@@ -17,6 +17,7 @@ add_executable(Delivery-Truck-Project
         data_structures/Truck.h
         src/parse.h
         src/bruteForce.cpp
+        src/dynamicProg.cpp
 )
 #add_definitions(-D_ITERATOR_DEBUG_LEVEL=0)
 #set(CMAKE_CXX_FLAGS_DEBUG "/MDd")  # Para Debug

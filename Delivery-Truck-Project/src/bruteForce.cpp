@@ -37,6 +37,7 @@ unsigned int knapsackBT(Truck &truck, std::list<pallet>& palletsList) {
     for (int i = 0; i < n; i++) {
         if (usedItems[i]) {
             truck.add(pallets[i]);
+            std::cout << i << ' ' << '-' << ' ';
         }
     }
 
