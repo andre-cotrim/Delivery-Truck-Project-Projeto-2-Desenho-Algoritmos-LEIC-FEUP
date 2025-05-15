@@ -1,9 +1,9 @@
 #include <iostream>
 #include "parse.h"
 #include "../data_structures/truck.h"
-#include "../data_structures/Truck.h"
 #include "bruteForce.cpp"
 #include "dynamicProg.cpp"
+#include "greedy.cpp"
 #include <chrono>
 #include <fstream>
 
@@ -94,9 +94,15 @@ int main(int argc, char* argv[]) {
          std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
          outputFile << "Dynamic Programming"<< std::endl <<"MaxValue, Time Execution(µs)" << std::endl << max << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
-     }/*else if (algorithmAproach==3) {
+     }else if (algorithmAproach==3) {
+         auto start = std::chrono::high_resolution_clock::now();
+         unsigned max = GreedyKnapsack(truck,pallets);
+         auto end = std::chrono::high_resolution_clock::now();
+         std::chrono::duration<double> duration = end - start;
+         std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
+         outputFile << "Greedy"<< std::endl <<"MaxValue, Time Execution(µs)" << std::endl << max << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
-     }else if (algorithmAproach==4) {
+     }/*else if (algorithmAproach==4) {
 
      }
      else if (algorithmAproach==5){

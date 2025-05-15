@@ -3,7 +3,7 @@
 //
 #include <iostream>
 
-#include "../data_structures/Truck.h"
+#include "../data_structures/truck.h"
 #include <vector>
 
 

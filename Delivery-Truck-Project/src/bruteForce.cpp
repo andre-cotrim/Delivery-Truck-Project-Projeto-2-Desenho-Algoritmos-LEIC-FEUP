@@ -1,4 +1,4 @@
-#include "../data_structures/Truck.h"
+#include "../data_structures/truck.h"
 #include <vector>
 
 void knapsackRec(const std::vector<pallet>& pallets, Truck &truck,int n, int currentIndex, bool currentItems[], int& maxValue, bool usedItems[]) {

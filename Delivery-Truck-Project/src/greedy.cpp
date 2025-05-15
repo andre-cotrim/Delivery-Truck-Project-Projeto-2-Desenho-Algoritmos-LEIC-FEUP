@@ -3,13 +3,7 @@
 //
 
 #include "../data_structures/truck.h"
-#include <gtest/gtest.h>
-#include <algorithm>
-#include <gmock/gmock.h>
-#include <chrono>
 #include <list>
-#include <vector>
-#include <map>
 #include <vector>
 
 // we will want to maximize the value
@@ -96,7 +90,7 @@ double GreedyUnitKnapsack(Truck& t, std::list<pallet>& pallets) {
     return t.getCurrProfit();
 }
 
-TEST(GREEDY_a, GREEDY_SUIT) {
+/*TEST(GREEDY_a, GREEDY_SUIT) {
 
     std::vector<double> values = {60, 100, 120};
     std::vector<double> weights = {10, 20, 30};
@@ -128,4 +122,4 @@ TEST(GREEDY_b, GREEDY_SUIT) {
 
     EXPECT_NEAR(GreedyUnitKnapsack(t, pallets), 52.0, 0.00001);
 
-}
+}*/

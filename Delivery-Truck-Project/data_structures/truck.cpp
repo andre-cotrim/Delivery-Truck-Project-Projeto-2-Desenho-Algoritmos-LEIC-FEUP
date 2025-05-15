@@ -1,7 +1,7 @@
-#include "truck.h"
+/*#include "truck.h"
 #include <list>
 
-/************************* Truck  **************************/
+/************************* Truck  *************************#1#
 
 Truck::Truck() : maxWeight(0), currWeight(0), currProfit(0), pallets({}){}
 
@@ -102,6 +102,6 @@ bool Truck::operator<=(const Truck& t) const {
 
 bool Truck::operator>=(const Truck& t) const {
     return *this > t || *this == t;
-}
+}*/
 
 
