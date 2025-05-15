@@ -5,9 +5,11 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
-#include "../data_structures/Truck.h"
+#include "../data_structures/truck.h"
 
-bool parse(std::string palletsFile, std::string truckFile, Truck *truck, std::list<pallet> &pallets){
+
+bool parse(std::string palletsFile, std::string truckFile, Truck *truck, std::list<pallet>& pallets){
+
     std::ifstream input(truckFile);
 
     if (!input.is_open()) {

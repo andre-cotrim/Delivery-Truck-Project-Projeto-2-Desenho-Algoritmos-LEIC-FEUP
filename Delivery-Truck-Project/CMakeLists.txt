@@ -7,18 +7,26 @@ set( CMAKE_BUILD_TYPE "Release" )
 add_subdirectory(lib/googletest)
 include_directories(lib/googletest/googletest/include)
 include_directories(lib/googletest/googlemock/include)
-include_directories(src)
 
 set( CMAKE_BUILD_TYPE ${CMAKE_BUILD_TYPE_TMP} )
+
+include_directories(src)
+include_directories(data_structures)
+
+#find_package(GTest REQUIRED)
+#enable_testing()
 
 add_executable(Delivery-Truck-Project
         src/main.cpp
         #src/xterminal.cpp
-        data_structures/Truck.h
+        data_structures/truck.cpp
+        data_structures/truck.h
         src/parse.h
+        src/greedy.cpp
         src/bruteForce.cpp
         src/dynamicProg.cpp
 )
+
 #add_definitions(-D_ITERATOR_DEBUG_LEVEL=0)
 #set(CMAKE_CXX_FLAGS_DEBUG "/MDd")  # Para Debug
 #set(CMAKE_CXX_FLAGS_RELEASE "/MD") # Para Release
