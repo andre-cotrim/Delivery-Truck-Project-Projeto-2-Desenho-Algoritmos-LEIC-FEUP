@@ -1,5 +1,6 @@
 #include <iostream>
 #include "parse.h"
+#include "../data_structures/truck.h"
 #include "../data_structures/Truck.h"
 #include "bruteForce.cpp"
 #include "dynamicProg.cpp"
@@ -50,10 +51,11 @@ int main(int argc, char* argv[]) {
     palletsFile = "../data/a.csv" + palletsFile;
     truckFile = "../data/b.csv" + truckFile;*/
 
-    Truck truck;
+    Truck truck = Truck();
     std::list<pallet> pallets;
     //trocar ordem dps maybe
-    if(!parse(palletsFile,truckFile, &truck,pallets)){
+    if(!parse(palletsFile,truckFile, &truck, pallets)){
+
         std::cerr << "incapaz de ler os ficheiros de input" << std::endl;
         return 1;
     }
@@ -66,7 +68,6 @@ int main(int argc, char* argv[]) {
     std::cout << "4.Integer Linear Programming Algorithm (ILP)"<< std::endl;
     std::cout << "5.All"<< std::endl;
     std::cin >> algorithmAproach;
-
 
     std::ofstream outputFile("../output/output.csv");
     if (!outputFile.is_open()) {
