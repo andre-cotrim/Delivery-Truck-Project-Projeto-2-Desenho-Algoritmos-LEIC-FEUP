@@ -17,6 +17,7 @@ class Truck {
         std::list<pallet> pallets;
 
     public:
+        explicit Truck();
         explicit Truck(double maxWeight);
         double getCurrWeight() const;
         double getCurrProfit() const;
