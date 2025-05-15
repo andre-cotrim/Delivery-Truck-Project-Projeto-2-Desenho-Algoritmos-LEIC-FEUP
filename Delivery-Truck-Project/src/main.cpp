@@ -41,8 +41,8 @@ int main(int argc, char* argv[]) {
 
     std::string palletsFile,truckFile;
     //ALTERAR PARA VOCES
-    palletsFile = "../data/Pallets_05.csv";
-    truckFile = "../data/TruckAndPallets_05.csv";
+    palletsFile = "../data/Pallets_01.csv";
+    truckFile = "../data/TruckAndPallets_01.csv";
     /*std::cout << "Pallet File:";
     std::cin >> palletsFile;
     std::cout << "Truck File:";
