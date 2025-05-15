@@ -23,6 +23,8 @@ add_executable(Delivery-Truck-Project
         data_structures/truck.h
         src/parse.h
         src/greedy.cpp
+        src/bruteForce.cpp
+        src/dynamicProg.cpp
 )
 
 #add_definitions(-D_ITERATOR_DEBUG_LEVEL=0)
