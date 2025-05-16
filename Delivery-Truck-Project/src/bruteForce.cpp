@@ -1,38 +1,42 @@
 #include "../data_structures/truck.h"
+#include <iostream>
 #include <vector>
 
-void knapsackRec(const std::vector<pallet>& pallets, Truck &truck,int n, int currentIndex, bool currentItems[], int& maxValue, bool usedItems[]) {
+unsigned int knapsackBruteForce(const std::vector<pallet>& pallets, Truck &truck,unsigned int n, bool usedItems[], unsigned int &maxValue) {
 
-    if (currentIndex==n) {
-        if (truck.getCurrProfit()>maxValue) {
-            maxValue=truck.getCurrProfit();
+    unsigned int totaln = 1 << n;
+    unsigned int value_acc=0,weigth_acc=0;
+    unsigned int bestMask = 0;
 
-            for (int i = 0; i < n; i++) {
-                usedItems[i] = currentItems[i];
+    for (int i=0;i<totaln;i++){
+        for (int j=0;j<n;j++){
+            if (i & (1 << j)) {
+                value_acc+= pallets[j].profit;
+                weigth_acc+= pallets[j].weight;
             }
         }
-        return;
+        if (weigth_acc<=truck.getMaxWeight() && value_acc>maxValue) {
+            maxValue=value_acc;
+            bestMask = i;
+        };
+        value_acc=0;
+        weigth_acc=0;
     }
 
-    if (truck.add(pallets[currentIndex])) {
-        currentItems[currentIndex] = true;
-        knapsackRec(pallets,truck, n,currentIndex+1,currentItems,maxValue,usedItems);
-        truck.remove(currentIndex);
+    for (unsigned int i = 0; i < n; i++) {
+        usedItems[i] = (bestMask & (1 << i)) != 0;
     }
 
-    currentItems[currentIndex]= false;
-    knapsackRec(pallets, truck, n, currentIndex + 1, currentItems, maxValue, usedItems);
-
+    return maxValue;
 }
 
-unsigned int knapsackBT(Truck &truck, std::list<pallet>& palletsList) {
-    int maxValue = 0;
+unsigned int knapsackBF(Truck &truck, std::list<pallet>& palletsList) {
+    unsigned int maxValue = 0;
     int n = palletsList.size();
     std::vector<pallet> pallets(palletsList.begin(), palletsList.end());
-    bool currentItems[n];
     bool usedItems[n];
 
-    knapsackRec(pallets,truck, n,0,currentItems,maxValue,usedItems);
+    knapsackBruteForce(pallets,truck,n,usedItems, maxValue);
 
     for (int i = 0; i < n; i++) {
         if (usedItems[i]) {
