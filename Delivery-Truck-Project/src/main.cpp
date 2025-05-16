@@ -43,8 +43,8 @@ int main(int argc, char* argv[]) {
 
     std::string palletsFile,truckFile;
     //ALTERAR PARA VOCES
-    palletsFile = "../data/Pallets_01.csv";
-    truckFile = "../data/TruckAndPallets_01.csv";
+    palletsFile = "../data/Pallets_10.csv";
+    truckFile = "../data/TruckAndPallets_10.csv";
     /*std::cout << "Pallet File:";
     std::cin >> palletsFile;
     std::cout << "Truck File:";
@@ -63,7 +63,7 @@ int main(int argc, char* argv[]) {
 
     int algorithmAproach;
     std::cout << "Choose Algorithm Aproach:"<< std::endl;
-    std::cout << "1.Exhaustive (Brute-Force) Approach with Backtracking"<< std::endl;
+    std::cout << "1.Exhaustive (Brute-Force)"<< std::endl;
     std::cout << "2.Exhaustive (Brute-Force) Approach with Backtracking"<< std::endl;
     std::cout << "3.Dynamic Programming Approach"<< std::endl;
     std::cout << "4.Approximation Algorithms (Greedy Approach)"<< std::endl;

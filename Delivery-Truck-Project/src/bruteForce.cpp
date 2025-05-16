@@ -1,26 +1,32 @@
 #include "../data_structures/truck.h"
 #include <iostream>
+#include <limits.h>
 #include <vector>
 
 unsigned int knapsackBruteForce(const std::vector<pallet>& pallets, Truck &truck,unsigned int n, bool usedItems[], unsigned int &maxValue) {
 
     unsigned int totaln = 1 << n;
-    unsigned int value_acc=0,weigth_acc=0;
-    unsigned int bestMask = 0;
+    unsigned int value_acc=0, weight_acc=0;
+    unsigned int bestMask = 2049;
+    unsigned int minPallets = UINT_MAX;
 
     for (int i=0;i<totaln;i++){
+        unsigned int palletCount = 0;
         for (int j=0;j<n;j++){
             if (i & (1 << j)) {
                 value_acc+= pallets[j].profit;
-                weigth_acc+= pallets[j].weight;
+                weight_acc+= pallets[j].weight;
+                palletCount++;
+
             }
         }
-        if (weigth_acc<=truck.getMaxWeight() && value_acc>maxValue) {
+        if (weight_acc <= truck.getMaxWeight() && (value_acc > maxValue || (value_acc == maxValue && palletCount < minPallets))){
             maxValue=value_acc;
             bestMask = i;
-        };
+        }
+
         value_acc=0;
-        weigth_acc=0;
+        weight_acc=0;
     }
 
     for (unsigned int i = 0; i < n; i++) {
