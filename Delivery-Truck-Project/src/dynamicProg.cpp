@@ -19,7 +19,6 @@ unsigned int knapsackDP(Truck &truck, std::vector<pallet>& pallets) {
       if (weight <= j) {
         if (matrix[i-1][j] < matrix[i-1][j-weight] + value) {
           matrix[i][j] = matrix[i-1][j-weight] + value;
-          truck.add(pallets[i-1]);
         }
       }
       else {
@@ -28,5 +27,19 @@ unsigned int knapsackDP(Truck &truck, std::vector<pallet>& pallets) {
     }
   }
 
+  int i = pallets.size();
+  int j = maxWeight;
+  while (i > 0 && j > 0) {
+    if (matrix[i][j] == matrix[i -1][j]) {
+      i--;
+    }
+    else {
+      if (!truck.addReverse(pallets[i-1])){
+        std::cout << "Error trying to add to much weight!" << std::endl;
+      }
+      j -= pallets[i-1].weight;
+      i--;
+    }
+  }
   return truck.getCurrProfit();
 }

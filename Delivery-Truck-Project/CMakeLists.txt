@@ -18,7 +18,6 @@ include_directories(data_structures)
 
 add_executable(Delivery-Truck-Project
         src/main.cpp
-        #src/xterminal.cpp
         data_structures/truck.cpp
         data_structures/truck.h
         src/parse.h
@@ -26,8 +25,6 @@ add_executable(Delivery-Truck-Project
         src/bruteForceBacktracking.cpp
         src/bruteForce.cpp
         src/dynamicProg.cpp
-        src/bruteForce.cpp
-        src/bruteForce.h
 )
 
 #add_definitions(-D_ITERATOR_DEBUG_LEVEL=0)

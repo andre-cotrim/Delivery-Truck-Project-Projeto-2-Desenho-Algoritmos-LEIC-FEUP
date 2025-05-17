@@ -24,6 +24,7 @@ class Truck {
         double getMaxWeight() const;
         std::list<pallet> getPallets() const;
         bool add(pallet p);
+        bool addReverse(pallet p);
         bool remove(int id);
         void reset();
         pallet pop_back();
@@ -70,6 +71,19 @@ bool Truck::add(pallet p) {
     }
     else {
         this->pallets.push_back(p);
+        this->currWeight += p.weight;
+        this->currProfit += p.profit;
+        return true;
+    }
+}
+
+bool Truck::addReverse(pallet p) {
+
+    if(this->currWeight + p.weight > this->maxWeight) {
+        return false;
+    }
+    else {
+        this->pallets.push_front(p);
         this->currWeight += p.weight;
         this->currProfit += p.profit;
         return true;
