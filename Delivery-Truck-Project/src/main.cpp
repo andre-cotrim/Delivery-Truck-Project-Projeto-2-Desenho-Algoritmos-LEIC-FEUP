@@ -43,8 +43,8 @@ int main(int argc, char* argv[]) {
 
     std::string palletsFile,truckFile;
     //ALTERAR PARA VOCES
-    palletsFile = "../data/Pallets_10.csv";
-    truckFile = "../data/TruckAndPallets_10.csv";
+    palletsFile = "../data/Pallets_05.csv";
+    truckFile = "../data/TruckAndPallets_05.csv";
     /*std::cout << "Pallet File:";
     std::cin >> palletsFile;
     std::cout << "Truck File:";
@@ -75,6 +75,12 @@ int main(int argc, char* argv[]) {
     if (!outputFile.is_open()) {
         std::cerr << "Failed to open output file." << std::endl;
     }
+
+    std::ofstream solutionOutput("../output/output.csv");
+    if (!solutionOutput.is_open()) {
+        std::cerr << "Failed to open output file." << std::endl;
+    }
+
     if (algorithmAproach==1) {
 
         auto start = std::chrono::high_resolution_clock::now();
@@ -121,6 +127,7 @@ int main(int argc, char* argv[]) {
      else if (algorithmAproach==6){
 
      }*/
+
     outputFile.close();
     return 0;
 }

@@ -9,7 +9,7 @@ void knapsackRec(const std::vector<pallet>& pallets, Truck &truck,int n, int cur
         for (int i = 0; i < n; i++) {
             if (currentItems[i]) tmpusedPallets++;
         }
-            if (truck.getCurrProfit()>=maxValue && tmpusedPallets<usedPallets) {
+            if (truck.getCurrProfit()>maxValue ||  (truck.getCurrProfit()==maxValue && tmpusedPallets<usedPallets)) {
                 maxValue=truck.getCurrProfit();
 
                 for (int i = 0; i < n; i++) {
@@ -23,7 +23,7 @@ void knapsackRec(const std::vector<pallet>& pallets, Truck &truck,int n, int cur
         if (truck.add(pallets[currentIndex])) {
             currentItems[currentIndex] = true;
             knapsackRec(pallets,truck, n,currentIndex+1,currentItems,maxValue,usedItems, usedPallets);
-            truck.remove(currentIndex+1); // falta confirmar nr de paltetes e bug
+            truck.remove(currentIndex+1);
         }
 
         currentItems[currentIndex]= false;

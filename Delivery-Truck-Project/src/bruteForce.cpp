@@ -8,7 +8,7 @@ unsigned int knapsackBruteForce(const std::vector<pallet>& pallets, Truck &truck
     unsigned int totaln = 1 << n;
     unsigned int value_acc=0, weight_acc=0;
     unsigned int bestMask = 2049;
-    unsigned int minPallets = UINT_MAX;
+    unsigned int minPallets = UINT32_MAX;
 
     for (int i=0;i<totaln;i++){
         unsigned int palletCount = 0;
