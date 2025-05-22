@@ -21,7 +21,6 @@ unsigned int knapsackBruteForce(const std::vector<pallet>& pallets, Truck &truck
     unsigned int minPallets = UINT32_MAX;
 
     for (unsigned long i=0;i<totaln;i++){
-        std::cout << i << std::endl;
         unsigned int palletCount = 0;
         value_acc=0, weight_acc=0;
 
@@ -64,8 +63,7 @@ unsigned int knapsackBF(Truck &truck, std::list<pallet>& palletsList) {
 
     for (int i = 0; i < n; i++) {
         if (usedItems[i]) {
-            truck.add(pallets[i]);
-            std::cout << i + 1 << ' ' << '-' << ' ';  //pallets start at id=1
+           truck.add(pallets[i]);
         }
     }
 

@@ -7,6 +7,7 @@
 #include "bruteForce.cpp"
 #include <chrono>
 #include <fstream>
+#include <iomanip>
 
 void erromensage() {
     std::cerr << "Uso incorreto. O formato correto é:\n";
@@ -16,120 +17,149 @@ void erromensage() {
 }//ver melhor isto depois
 
 
-/* modo batch, acho que não e preciso
-int main(int argc, char* argv[]) {
 
-  if (argc != 3) {
-        erromensage();
-        return  1;
-  }
-
-  string palletsFile,truckFile;
-  palletsFile = "../data/" + string(argv[1]);
-  truckFile = "../data/" + string(argv[2]);
-
-  Truck truck;
-  //trocar ordem dps maybe
-  if(!parse(palletsFile,truckFile,&truck)){
-    cerr << "incapaz de ler os ficheiros de input" << endl;
-    return 1;
-  }
-  //chamar restantes funçoes
-  return 0;
-}*/
 
 //modo input
 int main(int argc, char* argv[]) {
-
-    std::string palletsFile,truckFile;
-    //ALTERAR PARA VOCES
-    palletsFile = "../data/Pallets_05.csv";
-    truckFile = "../data/TruckAndPallets_05.csv";
-    /*std::cout << "Pallet File:";
-    std::cin >> palletsFile;
-    std::cout << "Truck File:";
-    std::cin >> truckFile;
-    palletsFile = "../data/a.csv" + palletsFile;
-    truckFile = "../data/b.csv" + truckFile;*/
-
-    Truck truck = Truck();
-    std::list<pallet> pallets;
-    //trocar ordem dps maybe
-    if(!parse(palletsFile,truckFile, &truck, pallets)){
-
-        std::cerr << "incapaz de ler os ficheiros de input" << std::endl;
-        return 1;
-    }
-
-    int algorithmAproach;
-    std::cout << "Choose Algorithm Aproach:"<< std::endl;
-    std::cout << "1.Exhaustive (Brute-Force)"<< std::endl;
-    std::cout << "2.Exhaustive (Brute-Force) Approach with Backtracking"<< std::endl;
-    std::cout << "3.Dynamic Programming Approach"<< std::endl;
-    std::cout << "4.Approximation Algorithms (Greedy Approach)"<< std::endl;
-    std::cout << "5.Integer Linear Programming Algorithm (ILP)"<< std::endl;
-    std::cout << "6.All"<< std::endl;
-    std::cin >> algorithmAproach;
 
     std::ofstream outputFile("../output/output.csv");
     if (!outputFile.is_open()) {
         std::cerr << "Failed to open output file." << std::endl;
     }
+    std::string palletsFile,truckFile;
+    Truck truck = Truck();
+    std::list<pallet> pallets;
 
-    std::ofstream solutionOutput("../output/output.csv");
-    if (!solutionOutput.is_open()) {
-        std::cerr << "Failed to open output file." << std::endl;
+    bool toLoop = true;
+    while (toLoop) {
+        std::cout << "1. Import from data sets"<< std::endl;
+        std::cout << "2. Import from path"<< std::endl;
+        std::cout << "Q. Quit :(" << std::endl;
+        std::string input; std::cin >> input;
+        int inputNum;
+        if (input == "Q" || input == "q") break;
+        try{
+            inputNum = stoi(input);
+            //input choosing the datata From the already use dataBase
+            if (inputNum == 1) {
+                std::cout << "Choose the data set (1-10)"<< std::endl;
+                while (true) {
+                    std::string dataSet; std::cin >> dataSet;
+                    int dataSetNum;
+                    try{
+                        dataSetNum = stoi(dataSet);
+                        if (dataSetNum > 0 && dataSetNum <= 10) {
+                            std::string suffix = (dataSetNum < 10 ? "0" : "") + std::to_string(dataSetNum);
+                            palletsFile = "../data/Pallets_"+ suffix +".csv";
+                            truckFile = "../data/TruckAndPallets_" + suffix +".csv";
+                            if(!parse(palletsFile,truckFile, &truck, pallets)){
+                                std::cerr << "incapaz de ler os ficheiros de input" << std::endl;
+                            }
+                            else {
+                               break;
+                            }
+                        }
+                        std::cout << "You need to choose a Number from 1-10" << std::endl;
+                    }
+                    catch (...){
+                        std::cout << "You need to choose a Number from 1-10" << std::endl;
+                    }
+                }
+            }
+            else if(inputNum == 2) {
+                std::string truckPath; std::string palletPath;
+                std::cout << "Write the path(relative or absolute) to the file with the truck file:";
+                std::cin >> truckPath; std::cout << std::endl;
+                std::cout << "Write the path(relative or absolute) to the file with the pallets file:";
+                std::cin >> palletPath;
+                if(!parse(palletPath,truckPath, &truck, pallets)){
+                    std::cerr << "incapaz de ler os ficheiros de input" << std::endl;
+                }
+            }
+            else {
+                std::cout << "Invalid input";
+                continue;
+            }
+            while (true) {
+                std::string algorithmAproachString;
+                std::cout << "Choose Algorithm Aproach:"<< std::endl;
+                std::cout << "1.Exhaustive (Brute-Force)"<< std::endl;
+                std::cout << "2.Exhaustive (Brute-Force) Approach with Backtracking"<< std::endl;
+                std::cout << "3.Dynamic Programming Approach"<< std::endl;
+                std::cout << "4.Approximation Algorithms (Greedy Approach)"<< std::endl;
+                std::cout << "5.Integer Linear Programming Algorithm (ILP)"<< std::endl;
+                std::cin >> algorithmAproachString;
+                try {
+                    int algorithmAproach = std::stoi(algorithmAproachString);
+
+                    if (algorithmAproach > 0 && algorithmAproach < 6) {
+                        if (algorithmAproach==1) {
+                            auto start = std::chrono::high_resolution_clock::now();
+                            unsigned max = knapsackBF(truck,pallets);
+
+                            auto end = std::chrono::high_resolution_clock::now();
+                            std::chrono::duration<double> duration = end - start;
+                            std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
+                            outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Brute Force" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+
+                        }else if (algorithmAproach==2) {
+
+                            auto start = std::chrono::high_resolution_clock::now();
+
+                            unsigned max = knapsackBT(truck,pallets);
+
+                            auto end = std::chrono::high_resolution_clock::now();
+                            std::chrono::duration<double> duration = end - start;
+                            std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
+                            outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Brute Force (Backtracking)" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+
+                        }
+                        else if (algorithmAproach==3) {
+                             std::vector<pallet> palletsVector(pallets.begin(), pallets.end());
+                             auto start = std::chrono::high_resolution_clock::now();
+                             unsigned max = knapsackDP(truck,palletsVector);
+                             auto end = std::chrono::high_resolution_clock::now();
+                             std::chrono::duration<double> duration = end - start;
+                             std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
+                            outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Dynamic Programming" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+
+                         }else if (algorithmAproach==4) {
+                             auto start = std::chrono::high_resolution_clock::now();
+                             unsigned max = GreedyKnapsack(truck,pallets);
+                             auto end = std::chrono::high_resolution_clock::now();
+                             std::chrono::duration<double> duration = end - start;
+                             std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
+                             outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Greedy" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+
+                         }/*else if (algorithmAproach==5) {
+
+                         }
+                         else if (algorithmAproach==6){
+
+                         }*/
+                        std::cout << std::left << std::setw(10) << "ID" << std::setw(15) << "Profit" << std::setw(15) << "Weight" << "\n";
+                        std::cout << std::string(40, '-') << "\n";  // Divider
+                        for (const auto& p : truck.getPallets()) {
+                            std::cout << std::left
+                                      << std::setw(10) << p.id
+                                      << std::setw(15) << p.profit
+                                      << std::setw(15) << p.weight << "\n";
+                        }
+                        std::cout << std::endl << std::endl;
+                        truck.reset();
+                        pallets.clear();
+                    }
+                    break;
+                }
+                catch (...) {
+                    std::cout << "Invalid input" << std::endl;
+                }
+            }
+        }
+        catch (...) {
+            std::cout << "Invalid input" << std::endl;
+        }
     }
-
-    if (algorithmAproach==1) {
-
-        auto start = std::chrono::high_resolution_clock::now();
-
-        unsigned max = knapsackBF(truck,pallets);
-
-        auto end = std::chrono::high_resolution_clock::now();
-        std::chrono::duration<double> duration = end - start;
-        std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-        outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Brute Force" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
-
-    }else if (algorithmAproach==2) {
-
-        auto start = std::chrono::high_resolution_clock::now();
-
-        unsigned max = knapsackBT(truck,pallets);
-
-        auto end = std::chrono::high_resolution_clock::now();
-        std::chrono::duration<double> duration = end - start;
-        std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-        outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Brute Force (Backtracking)" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
-
-    }
-    else if (algorithmAproach==3) {
-         std::vector<pallet> palletsVector(pallets.begin(), pallets.end());
-         auto start = std::chrono::high_resolution_clock::now();
-         unsigned max = knapsackDP(truck,palletsVector);
-         auto end = std::chrono::high_resolution_clock::now();
-         std::chrono::duration<double> duration = end - start;
-         std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-         outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Dynamic Programming" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
-
-     }else if (algorithmAproach==4) {
-         auto start = std::chrono::high_resolution_clock::now();
-         unsigned max = GreedyKnapsack(truck,pallets);
-         auto end = std::chrono::high_resolution_clock::now();
-         std::chrono::duration<double> duration = end - start;
-         std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-         outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Greedy" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
-
-     }/*else if (algorithmAproach==5) {
-
-     }
-     else if (algorithmAproach==6){
-
-     }else{
-
-     }*/
-
     outputFile.close();
     return 0;
 }
