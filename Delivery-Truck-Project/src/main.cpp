@@ -43,8 +43,8 @@ int main(int argc, char* argv[]) {
 
     std::string palletsFile,truckFile;
     //ALTERAR PARA VOCES
-    palletsFile = "../data/Pallets_10.csv";
-    truckFile = "../data/TruckAndPallets_10.csv";
+    palletsFile = "../data/Pallets_05.csv";
+    truckFile = "../data/TruckAndPallets_05.csv";
     /*std::cout << "Pallet File:";
     std::cin >> palletsFile;
     std::cout << "Truck File:";
@@ -90,7 +90,7 @@ int main(int argc, char* argv[]) {
         auto end = std::chrono::high_resolution_clock::now();
         std::chrono::duration<double> duration = end - start;
         std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-        outputFile << "Brute Force"<< std::endl << "MaxValue, Time Execution(µs)" << std::endl << max << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+        outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Brute Force" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
     }else if (algorithmAproach==2) {
 
@@ -101,7 +101,7 @@ int main(int argc, char* argv[]) {
         auto end = std::chrono::high_resolution_clock::now();
         std::chrono::duration<double> duration = end - start;
         std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-        outputFile << "Brute Force"<< std::endl << "MaxValue, Time Execution(µs)" << std::endl << max << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+        outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Brute Force (Backtracking)" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
     }
     else if (algorithmAproach==3) {
@@ -111,7 +111,7 @@ int main(int argc, char* argv[]) {
          auto end = std::chrono::high_resolution_clock::now();
          std::chrono::duration<double> duration = end - start;
          std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-         outputFile << "Dynamic Programming"<< std::endl <<"MaxValue, Time Execution(µs)" << std::endl << max << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+         outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Dynamic Programming" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
      }else if (algorithmAproach==4) {
          auto start = std::chrono::high_resolution_clock::now();
@@ -119,7 +119,7 @@ int main(int argc, char* argv[]) {
          auto end = std::chrono::high_resolution_clock::now();
          std::chrono::duration<double> duration = end - start;
          std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-         outputFile << "Greedy"<< std::endl <<"MaxValue, Time Execution(µs)" << std::endl << max << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+         outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Greedy" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
      }/*else if (algorithmAproach==5) {
 
