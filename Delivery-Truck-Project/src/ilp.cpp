@@ -8,9 +8,9 @@
 #include "../data_structures/truck.h"
 #include <string>
 
-int ilp(const std::string& input, const std::string& output) {
+int ilp(const std::string& truckInput, const std::string& palletsInput, const std::string& output) {
 
-    std::string command = "python knapsack_solver.py " + input + " " + output;
+    std::string command = "python knapsack_solver.py " + truckInput + " " + palletsInput + " " + output;
 
     int ret = system("python knapsack_solver.py %s %s");
 

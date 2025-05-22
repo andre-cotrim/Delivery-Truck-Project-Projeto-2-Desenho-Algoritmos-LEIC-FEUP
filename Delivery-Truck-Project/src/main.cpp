@@ -7,6 +7,7 @@
 #include "bruteForce.cpp"
 #include <chrono>
 #include <fstream>
+#include "ilp.cpp"
 
 void erromensage() {
     std::cerr << "Uso incorreto. O formato correto é:\n";
@@ -121,12 +122,13 @@ int main(int argc, char* argv[]) {
          std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
          outputFile << "Greedy"<< std::endl <<"MaxValue, Time Execution(µs)" << std::endl << max << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
-     }/*else if (algorithmAproach==5) {
+      }else if (algorithmAproach==5) {
+        int error = ilp(truckFile, palletsFile, outputFile);
+        std::cout << error << std::endl;
+      }
+      else if (algorithmAproach==6){
 
-     }
-     else if (algorithmAproach==6){
-
-     }*/
+      }
 
     outputFile.close();
     return 0;

@@ -7,10 +7,13 @@ import time
 
 # Read input from file
 
-with open(sys.argv[1], 'r') as f:
+with open(sys.argv[2], 'r') as f:
     lines = f.readlines()
     n = int(lines[0].strip())
     capacity = int(lines[1].strip())
+
+with open(sys.argv[3], 'r') as f:
+    lines = f.readlines()
     weights = list(map(int, lines[2].strip().split()))
     profits = list(map(int, lines[3].strip().split()))
 
