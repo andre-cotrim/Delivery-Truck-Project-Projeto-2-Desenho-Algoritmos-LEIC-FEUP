@@ -5,32 +5,32 @@
 
 unsigned int knapsackBruteForce(const std::vector<pallet>& pallets, Truck &truck,unsigned int n, bool usedItems[], unsigned int &maxValue) {
 
-    unsigned int totaln = 1 << n;
+    unsigned long totaln = (unsigned long)1 << n;
     unsigned int value_acc=0, weight_acc=0;
-    unsigned int bestMask = 2049;
+    unsigned int bestMask=0;
     unsigned int minPallets = UINT32_MAX;
 
-    for (int i=0;i<totaln;i++){
+    for (unsigned long i=0;i<totaln;i++){
         unsigned int palletCount = 0;
+        value_acc=0, weight_acc=0;
+
         for (int j=0;j<n;j++){
             if (i & (1 << j)) {
                 value_acc+= pallets[j].profit;
                 weight_acc+= pallets[j].weight;
                 palletCount++;
-
             }
         }
+
         if (weight_acc <= truck.getMaxWeight() && (value_acc > maxValue || (value_acc == maxValue && palletCount < minPallets))){
             maxValue=value_acc;
             bestMask = i;
+            minPallets = palletCount;
         }
-
-        value_acc=0;
-        weight_acc=0;
     }
 
-    for (unsigned int i = 0; i < n; i++) {
-        usedItems[i] = (bestMask & (1 << i)) != 0;
+    for (unsigned long i = 0; i < n; i++) {
+        usedItems[i] = (bestMask & ((unsigned long)1 << i)) != 0;
     }
 
     return maxValue;

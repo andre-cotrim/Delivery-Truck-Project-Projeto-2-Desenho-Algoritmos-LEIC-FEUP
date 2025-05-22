@@ -43,8 +43,8 @@ int main(int argc, char* argv[]) {
 
     std::string palletsFile,truckFile;
     //ALTERAR PARA VOCES
-    palletsFile = "../data/Pallets_05.csv";
-    truckFile = "../data/TruckAndPallets_05.csv";
+    palletsFile = "../data/Pallets_10.csv";
+    truckFile = "../data/TruckAndPallets_10.csv";
     /*std::cout << "Pallet File:";
     std::cin >> palletsFile;
     std::cout << "Truck File:";
@@ -125,6 +125,8 @@ int main(int argc, char* argv[]) {
 
      }
      else if (algorithmAproach==6){
+
+     }else{
 
      }*/
 
