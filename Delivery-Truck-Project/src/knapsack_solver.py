@@ -2,6 +2,8 @@
 
 from pulp import LpProblem, LpMaximize, LpVariable, lpSum
 import sys
+import csv
+import time
 
 # Read input from file
 
@@ -19,13 +21,20 @@ x = [LpVariable(f"x{i}", cat="Binary") for i in range(n)]
 model += lpSum(x[i] * profits[i] for i in range(n))
 model += lpSum(x[i] * weights[i] for i in range(n)) <= capacity
 
+start_time = time.perf_counter()
 # Solve
 model.solve()
 
-selected = [str(i) for i in range(n) if x[i].varValue > 0.5]
+end_time = time.perf_counter()
+
+elapsed_time = end_time - start_time
+
+# selected = [str(i) for i in range(n) if x[i].varValue > 0.5]
 total_profit = sum(profits[int(i)] for i in selected)
 
 # Write result to output file -- with a system call ---- open(sys.argv[2], 'r') as f
 with open(sys.argv[2], 'w') as f:
-    f.write(f"{total_profit}\n")
-    f.write(" ".join(selected) + "\n")
+    writer = csv.writer(f)
+    writer.writerow(["Brute Force"])
+    writer.writerow(["MaxValue", "Time Execution(µs)"])
+    writer.writerow([total_profit, elapsed_time])
