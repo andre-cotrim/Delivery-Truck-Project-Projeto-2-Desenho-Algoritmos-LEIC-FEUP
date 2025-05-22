@@ -16,45 +16,18 @@ void erromensage() {
 }//ver melhor isto depois
 
 
-/* modo batch, acho que não e preciso
-int main(int argc, char* argv[]) {
 
-  if (argc != 3) {
-        erromensage();
-        return  1;
-  }
-
-  string palletsFile,truckFile;
-  palletsFile = "../data/" + string(argv[1]);
-  truckFile = "../data/" + string(argv[2]);
-
-  Truck truck;
-  //trocar ordem dps maybe
-  if(!parse(palletsFile,truckFile,&truck)){
-    cerr << "incapaz de ler os ficheiros de input" << endl;
-    return 1;
-  }
-  //chamar restantes funçoes
-  return 0;
-}*/
 
 //modo input
 int main(int argc, char* argv[]) {
 
     std::string palletsFile,truckFile;
-    //ALTERAR PARA VOCES
     palletsFile = "../data/Pallets_05.csv";
     truckFile = "../data/TruckAndPallets_05.csv";
-    /*std::cout << "Pallet File:";
-    std::cin >> palletsFile;
-    std::cout << "Truck File:";
-    std::cin >> truckFile;
-    palletsFile = "../data/a.csv" + palletsFile;
-    truckFile = "../data/b.csv" + truckFile;*/
 
     Truck truck = Truck();
     std::list<pallet> pallets;
-    //trocar ordem dps maybe
+
     if(!parse(palletsFile,truckFile, &truck, pallets)){
 
         std::cerr << "incapaz de ler os ficheiros de input" << std::endl;
