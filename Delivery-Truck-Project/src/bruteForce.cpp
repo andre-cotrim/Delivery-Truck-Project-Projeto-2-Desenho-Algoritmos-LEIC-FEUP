@@ -1,8 +1,4 @@
-#include "../data_structures/truck.h"
-#include <iostream>
-#include <limits.h>
-#include <vector>
-#include <algorithm>
+#include "bruteForce.h"
 
 /**
  * @brief Solves the 0/1 knapsack problem using brute force by evaluating all possible combinations of pallets.
@@ -16,7 +12,7 @@
  * @param maxValue Reference to a variable where the maximum profit found.
  * @return The maximum total profit achievable without exceeding the truck's weight capacity.
  */
-unsigned int knapsackBruteForce(const std::vector<pallet>& pallets, Truck &truck,unsigned int n, bool usedItems[], unsigned int &maxValue) {
+unsigned int knapsackBruteForce(const std::vector<pallet>& pallets, Truck &truck, unsigned int n, std::vector<bool>& usedItems, unsigned int &maxValue) {
 
     unsigned long totaln = (unsigned long)1 << n;
     unsigned int value_acc=0, weight_acc=0;
@@ -60,9 +56,9 @@ unsigned int knapsackBF(Truck &truck, std::list<pallet>& palletsList) {
     unsigned int maxValue = 0;
     int n = palletsList.size();
     std::vector<pallet> pallets(palletsList.begin(), palletsList.end());
-    bool usedItems[n];
+    std::vector<bool> usedItems(n);
 
-    knapsackBruteForce(pallets,truck,n,usedItems, maxValue);
+    knapsackBruteForce(pallets,truck,n, usedItems, maxValue);
 
     for (int i = 0; i < n; i++) {
         if (usedItems[i]) {
@@ -88,7 +84,7 @@ unsigned int knapsackBF(Truck &truck, std::list<pallet>& palletsList) {
  * @param usedPallets Reference to the minimum number of pallets used in the best solution (used for tie-breaking).
  *
  */
-void knapsackRec(const std::vector<pallet>& pallets, Truck &truck,int n, int currentIndex, bool currentItems[], int& maxValue, bool usedItems[], int &usedPallets) {
+void knapsackRec(const std::vector<pallet>& pallets, Truck &truck,int n, int currentIndex, std::vector<bool>& currentItems, int& maxValue, std::vector<bool>& usedItems, int &usedPallets) {
     if (currentIndex==n) {
         int tmpusedPallets = 0;
 
@@ -113,7 +109,7 @@ void knapsackRec(const std::vector<pallet>& pallets, Truck &truck,int n, int cur
     }
 
     currentItems[currentIndex]= false;
-    knapsackRec(pallets, truck, n, currentIndex + 1, currentItems, maxValue, usedItems,usedPallets);
+    knapsackRec(pallets, truck, n, currentIndex + 1, currentItems, maxValue, usedItems ,usedPallets);
 
 }
 
@@ -128,8 +124,8 @@ unsigned int knapsackBT(Truck &truck, std::list<pallet>& palletsList) {
     int maxValue = 0;
     int n = palletsList.size();
     std::vector<pallet> pallets(palletsList.begin(), palletsList.end());
-    bool currentItems[n];
-    bool usedItems[n];
+    std::vector<bool> currentItems(n);
+    std::vector<bool> usedItems(n);
     int usedPallets=INT32_MAX;
 
     knapsackRec(pallets,truck, n,0,currentItems,maxValue,usedItems,usedPallets);

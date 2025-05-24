@@ -1,13 +1,13 @@
 #include <iostream>
-#include "parse.h"
-#include "../data_structures/truck.h"
-#include "dynamicProg.cpp"
-#include "greedy.cpp"
-#include "bruteForce.cpp"
 #include <chrono>
 #include <fstream>
-#include "ilp.cpp"
 #include <iomanip>
+#include "../data_structures/truck.h"
+#include "parse.h"
+#include "dynamicProg.h"
+#include "greedy.h"
+#include "bruteForce.h"
+#include "ilp.h"
 
 //ver melhor isto depois
 

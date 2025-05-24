@@ -1,18 +1,4 @@
-//
-// Created by Miguel Souto on 02/05/2025.
-//
-
-#include "../data_structures/truck.h"
-#include <list>
-#include <vector>
-
-// we will want to maximize the Profit
-// and minimize the weight (hence using unitItems[])
-
-double KnapsackGDUnit(Truck& t, std::list<pallet>& pallets);
-double KnapsackGDProfit(Truck& t, std::list<pallet>& pallets);
-double KnapsackGDWeight(Truck& t, std::list<pallet>& pallets);
-double KnapsackGD(Truck& t, std::list<pallet>& pallets, bool (*compare)(pallet, pallet));
+#include "greedy.h"
 
 bool biggerUnit(pallet a, pallet b) {
     double unit_a = a.profit / a.weight;
