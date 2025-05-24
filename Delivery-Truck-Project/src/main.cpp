@@ -10,63 +10,86 @@
 #include "ilp.cpp"
 #include <iomanip>
 
+//ver melhor isto depois
 
-void erromensage() {
-    std::cerr << "Uso incorreto. O formato correto é:\n";
-    std::cerr << "./main batch <numero do tipo> <arquivo_vertices> <arquivo_arestas> <input-file> \n";
-    std::cerr << "Os ficheiros tem de esta na pasta data\nTipos:\n 1-independent\n 2-restricted\n 3-environment-friendly\n";
-    std::cerr << "Ou\n./main input para input mode\n";
-}//ver melhor isto depois
-
-
-
+// Define a type for function pointers (no args, void return)
 
 //modo input
 int main(int argc, char* argv[]) {
 
-    std::string outputFilePath = "../output/output.csv";
-    std::string truckInputPath;
-    std::string palletInputPath;
+    std::string palletsFilePath, truckFilePath, outputFilePath;
+    outputFilePath = "../output/output.csv";
     std::ofstream outputFile("../output/output.csv");
+    
     if (!outputFile.is_open()) {
         std::cerr << "Failed to open output file." << std::endl;
     }
-    std::string palletsFile,truckFile;
+
+    std::vector<std::string> algorithms = { "Exhaustive (Brute-Force)", 
+        "Exhaustive (Brute-Force) Approach with Backtracking", 
+        "Dynamic Programming Approach", 
+        "Approximation Algorithms (Greedy Approach)", 
+        "Integer Linear Programming Algorithm (ILP)"};
+
+    
     Truck truck = Truck();
     std::list<pallet> pallets;
 
-    bool toLoop = true;
-    while (toLoop) {
+    bool reset;
+    bool quit = false;
+
+    while (!quit) {
         std::cout << "1. Import from data sets"<< std::endl;
         std::cout << "2. Import from path"<< std::endl;
-        std::cout << "Q. Quit :(" << std::endl;
-        std::string input; std::cin >> input;
+        std::cout << "q. Quit" << std::endl;
+        std::string input; 
+        std::cin >> input;
         int inputNum;
-        if (input == "Q" || input == "q") break;
+
+        reset = false;
+
+        if (input == "Q" || input == "q") {
+            quit = true;
+            continue;
+        };
+
         try{
             inputNum = stoi(input);
             //input choosing the datata From the already use dataBase
             if (inputNum == 1) {
                 std::cout << "Choose the data set (1-10)"<< std::endl;
-                while (true) {
-                    std::string dataSet; std::cin >> dataSet;
+                std::cout << "r. reset" << std::endl;
+
+                while (!reset) {
+                    std::string dataSet; 
+                    std::cin >> dataSet;
+
+                    if(dataSet == "r" || dataSet == "R"){
+                        reset = true;
+                        continue;
+                    }
+
                     int dataSetNum;
                     try{
+
                         dataSetNum = stoi(dataSet);
-                        if (dataSetNum > 0 && dataSetNum <= 10) {
-                            std::string suffix = (dataSetNum < 10 ? "0" : "") + std::to_string(dataSetNum);
-                            palletsFile = "../data/Pallets_"+ suffix +".csv";
-                            truckFile = "../data/TruckAndPallets_" + suffix +".csv";
-                            truckInputPath = truckFile;
-                            palletInputPath = palletsFile;
-                            if(!parse(palletsFile,truckFile, &truck, pallets)){
-                                std::cerr << "incapaz de ler os ficheiros de input" << std::endl;
-                            }
-                            else {
-                               break;
-                            }
+
+                        if(dataSetNum < 0 || dataSetNum > 10){
+                            throw std::runtime_error("input error");
                         }
-                        std::cout << "You need to choose a Number from 1-10" << std::endl;
+
+                        std::string suffix = (dataSetNum < 10 ? "0" : "") + std::to_string(dataSetNum);
+                        std::string palletsFile = "../data/Pallets_"+ suffix +".csv";
+                        std::string truckFile = "../data/TruckAndPallets_" + suffix +".csv";
+                        truckFilePath = truckFile;
+                        palletsFilePath = palletsFile;
+                        if(!parse(palletsFile,truckFile, &truck, pallets)){
+                            std::cerr << "Incapable of reading the input files" << std::endl;
+                        }
+                        else {
+                            break;
+                        }
+                        
                     }
                     catch (...){
                         std::cout << "You need to choose a Number from 1-10" << std::endl;
@@ -74,90 +97,126 @@ int main(int argc, char* argv[]) {
                 }
             }
             else if(inputNum == 2) {
-                std::string truckPath; std::string palletPath;
-                std::cout << "Write the path(relative or absolute) to the file with the truck file:";
-                std::cin >> truckPath; std::cout << std::endl;
-                std::cout << "Write the path(relative or absolute) to the file with the pallets file:";
-                std::cin >> palletPath;
-                truckInputPath = truckFile;
-                palletInputPath = palletPath;
-                if(!parse(palletPath,truckPath, &truck, pallets)){
-                    std::cerr << "incapaz de ler os ficheiros de input" << std::endl;
+
+                std::cout << "Write the path(relative or absolute) to the file with the truck file:" << std::endl;
+                std::cout << "r. reset" << std::endl;
+                std::cin >> truckFilePath;
+                if(truckFilePath == "r" || truckFilePath == "R"){
+                    reset = true;
+                    continue;
+                }
+                std::cout << "Write the path(relative or absolute) to the file with the pallets file:" << std::endl;
+                std::cout << "r. reset" << std::endl;
+                std::cin >> palletsFilePath;
+                if(palletsFilePath == "r" || palletsFilePath == "R"){
+                    reset = true;
+                    continue;
+                }
+
+                if(!parse(palletsFilePath,truckFilePath, &truck, pallets)){
+                    std::cerr << "Incapable of reading the input files" << std::endl;
                 }
             }
             else {
-                std::cout << "Invalid input";
+                std::cout << "Invalid input" << std::endl;
                 continue;
             }
-            while (true) {
+            while (!reset) {
+
                 std::string algorithmAproachString;
                 std::cout << "Choose Algorithm Aproach:"<< std::endl;
-                std::cout << "1.Exhaustive (Brute-Force)"<< std::endl;
-                std::cout << "2.Exhaustive (Brute-Force) Approach with Backtracking"<< std::endl;
-                std::cout << "3.Dynamic Programming Approach"<< std::endl;
-                std::cout << "4.Approximation Algorithms (Greedy Approach)"<< std::endl;
-                std::cout << "5.Integer Linear Programming Algorithm (ILP)"<< std::endl;
+
+                for(int i = 0; i < algorithms.size(); i++){
+                    std::cout << i + 1 << '.' << algorithms[i] << std::endl;
+                }
+
+                std::cout << "r. reset" << std::endl;
+
+                // std::cout << "1.Exhaustive (Brute-Force)"<< std::endl;
+                // std::cout << "2.Exhaustive (Brute-Force) Approach with Backtracking"<< std::endl;
+                // std::cout << "3.Dynamic Programming Approach"<< std::endl;
+                // std::cout << "4.Approximation Algorithms (Greedy Approach)"<< std::endl;
+                // std::cout << "5.Integer Linear Programming Algorithm (ILP)"<< std::endl;
                 std::cin >> algorithmAproachString;
+
                 try {
+
+                    if(algorithmAproachString == "r" || algorithmAproachString == "R"){
+                        reset = true;
+                        continue;
+                    }
+
                     int algorithmAproach = std::stoi(algorithmAproachString);
 
-                    if (algorithmAproach > 0 && algorithmAproach < 6) {
-                        if (algorithmAproach==1) {
-                            auto start = std::chrono::high_resolution_clock::now();
-                            unsigned max = knapsackBF(truck,pallets);
+                    unsigned int maxProfit = 0;
 
-                            auto end = std::chrono::high_resolution_clock::now();
-                            std::chrono::duration<double> duration = end - start;
-                            std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-                            outputFile << "Nº pallets, Time Execution(µs)" << std::endl << pallets.size() << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+                    std::chrono::duration<double> duration;
+
+                    std::chrono::time_point<std::chrono::high_resolution_clock> start;
+
+                    std::chrono::time_point<std::chrono::high_resolution_clock> end;
+
+                    if (algorithmAproach <= 0 && algorithmAproach >= algorithms.size()) {
+                        throw std::runtime_error("input error");
+                    }
+
+                    else if(algorithmAproach < algorithms.size()) {
+
+                        std::cout << algorithms[algorithmAproach - 1] << std::endl;
+
+                        if (algorithmAproach==1) {
+                            start = std::chrono::high_resolution_clock::now();
+                            maxProfit = knapsackBF(truck,pallets);
+                            end = std::chrono::high_resolution_clock::now();
 
                         }else if (algorithmAproach==2) {
-
-                            auto start = std::chrono::high_resolution_clock::now();
-
-                            unsigned max = knapsackBT(truck,pallets);
-
-                            auto end = std::chrono::high_resolution_clock::now();
-                            std::chrono::duration<double> duration = end - start;
-                            std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-                            outputFile << "Nº palletes, Time Execution(µs)" << std::endl << pallets.size() << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
-
+                            start = std::chrono::high_resolution_clock::now();
+                            maxProfit = knapsackBT(truck,pallets);
+                            end = std::chrono::high_resolution_clock::now();
                         }
                         else if (algorithmAproach==3) {
-                             std::vector<pallet> palletsVector(pallets.begin(), pallets.end());
-                             auto start = std::chrono::high_resolution_clock::now();
-                             unsigned max = knapsackDP(truck,palletsVector);
-                             auto end = std::chrono::high_resolution_clock::now();
-                             std::chrono::duration<double> duration = end - start;
-                             std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-                            outputFile << "Nº palletes, Time Execution(µs)" << std::endl << pallets.size() << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+                            std::vector<pallet> palletsVector(pallets.begin(), pallets.end());
+                            start = std::chrono::high_resolution_clock::now();
+                            maxProfit = knapsackDP(truck, palletsVector);
+                            end = std::chrono::high_resolution_clock::now();
 
-                         }else if (algorithmAproach==4) {
-                             auto start = std::chrono::high_resolution_clock::now();
-                             unsigned max = GreedyKnapsack(truck,pallets);
-                             auto end = std::chrono::high_resolution_clock::now();
-                             std::chrono::duration<double> duration = end - start;
-                             std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-                             outputFile << "Nº palletes, Time Execution(µs)" << std::endl << pallets.size() << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+                        }else if (algorithmAproach==4) {
+                            start = std::chrono::high_resolution_clock::now();
+                            maxProfit = GreedyKnapsack(truck,pallets);
+                            end = std::chrono::high_resolution_clock::now();
+                        }
 
-                         }else if (algorithmAproach==5) {
-                            int error = ilp(truckInputPath, palletInputPath, outputFilePath);
-                            if(error){
-                                std::cout << "There was an error during the algorithm" << std::endl;
-                            }
-                         }
+                        duration = end - start;
+                        std::cout << "Max profit: " << maxProfit << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
+                        outputFile << "Max profit, Time Execution(µs)" << std::endl << maxProfit << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
                         std::cout << std::left << std::setw(10) << "ID" << std::setw(15) << "Profit" << std::setw(15) << "Weight" << "\n";
+                        outputFile << std::left << std::setw(10) << "ID" << std::setw(15) << "Profit" << std::setw(15) << "Weight" << "\n";
                         std::cout << std::string(40, '-') << "\n";  // Divider
+                        outputFile << std::string(40, '-') << "\n";
+
                         for (const auto& p : truck.getPallets()) {
                             std::cout << std::left
-                                      << std::setw(10) << p.id
-                                      << std::setw(15) << p.profit
-                                      << std::setw(15) << p.weight << "\n";
+                                        << std::setw(10) << p.id
+                                        << std::setw(15) << p.profit
+                                        << std::setw(15) << p.weight << "\n";
+                            outputFile << std::left
+                                        << std::setw(10) << p.id
+                                        << std::setw(15) << p.profit
+                                        << std::setw(15) << p.weight << "\n";
                         }
+
                         std::cout << std::endl << std::endl;
+                        outputFile << std::endl << std::endl;
                         truck.reset();
                         pallets.clear();
                     }
+                    else { // algorithmic approach == algorithms.size()
+                        int error = ilp(truckFilePath, palletsFilePath, outputFilePath);
+                        if(error){
+                            std::cout << "Invalid input" << std::endl;
+                        }
+                    }
+                    
                     break;
                 }
                 catch (...) {

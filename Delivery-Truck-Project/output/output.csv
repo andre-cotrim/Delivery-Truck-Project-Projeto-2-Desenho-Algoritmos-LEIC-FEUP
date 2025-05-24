@@ -1,21 +1,21 @@
-Brute Force
-MaxValue,Time Execution(µs)
-29,86939
-Brute Force
-MaxValue,Time Execution(µs)
-29,35785
-Brute Force
-MaxValue,Time Execution(µs)
-29,40310
-Brute Force
-MaxValue,Time Execution(µs)
-29,39286
-Brute Force
-MaxValue,Time Execution(µs)
-29,71278
-Brute Force
-MaxValue,Time Execution(µs)
-29,42699
-Brute Force
-MaxValue,Time Execution(µs)
-29,34171
+Max profit, Time Execution(µs)
+29, 185
+ID        Profit         Weight         
+----------------------------------------
+3         10             50             
+5         9              33             
+7         7              11             
+9         3              3              
+
+
+Max profit, Time Execution(µs)
+28, 97
+ID        Profit         Weight         
+----------------------------------------
+5         9              33             
+6         7              33             
+7         7              11             
+8         2              7              
+9         3              3              
+
+

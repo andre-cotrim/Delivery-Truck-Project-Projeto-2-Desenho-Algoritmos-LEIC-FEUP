@@ -13,7 +13,7 @@ bool parse(std::string palletsFile, std::string truckFile, Truck *truck, std::li
     std::ifstream input(truckFile);
 
     if (!input.is_open()) {
-        std::cerr << "Erro ao abrir o arquivo:" << truckFile << std::endl;
+        std::cerr << "Error when reading the file: " << truckFile << std::endl;
         return false;
     }
     std::string line;
@@ -31,7 +31,7 @@ bool parse(std::string palletsFile, std::string truckFile, Truck *truck, std::li
         capacity = stoi(capacityStr);
         numPallets = stoi(numPalletsStr);
     }else {
-        std::cerr << "Erro ao ler os valores do arquivo." << std::endl;
+        std::cerr << "Error when reading the file." << std::endl;
         return false;
     }
 
@@ -40,7 +40,7 @@ bool parse(std::string palletsFile, std::string truckFile, Truck *truck, std::li
     input.open(palletsFile);
 
     if (!input.is_open()) {
-        std::cerr << "Erro ao abrir o arquivo." << std::endl;
+        std::cerr << "Error when reading the file." << std::endl;
         return false;
     }
 
