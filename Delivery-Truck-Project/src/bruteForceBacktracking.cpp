@@ -4,6 +4,8 @@
 
 /**
  * @brief Solves the 0/1 knapsack problem using brute force by evaluating all possible combinations of pallets using backtracking
+ * @brief Time Complexity : O(n * 2^n)
+ * @brief Space Complexity: O(n)
  *
  * @param pallets A vector containing all available pallets with their weight and profit.
  * @param truck Reference to the Truck object
@@ -13,6 +15,7 @@
  * @param maxValue Reference to a variable where the maximum profit found.
  * @param usedItems Output array to store the selection of items that gives the best result.
  * @param usedPallets Reference to the minimum number of pallets used in the best solution (used for tie-breaking).
+ *
  */
 void knapsackRec(const std::vector<pallet>& pallets, Truck &truck,int n, int currentIndex, bool currentItems[], int& maxValue, bool usedItems[], int &usedPallets) {
     if (currentIndex==n) {

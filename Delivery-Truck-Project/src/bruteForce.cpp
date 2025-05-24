@@ -5,6 +5,8 @@
 
 /**
  * @brief Solves the 0/1 knapsack problem using brute force by evaluating all possible combinations of pallets.
+ * @brief Time Complexity : O(n * 2^n)
+ * @brief Space Complexity: O(n)
  *
  * @param pallets A vector containing all available pallets, each with a weight and profit.
  * @param truck Reference to the Truck object.

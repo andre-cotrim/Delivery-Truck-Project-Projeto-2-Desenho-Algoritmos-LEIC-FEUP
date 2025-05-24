@@ -100,7 +100,7 @@ int main(int argc, char* argv[]) {
                             auto end = std::chrono::high_resolution_clock::now();
                             std::chrono::duration<double> duration = end - start;
                             std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-                            outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Brute Force" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+                            outputFile << "Nº pallets, Time Execution(µs)" << std::endl << pallets.size() << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
                         }else if (algorithmAproach==2) {
 
@@ -111,7 +111,7 @@ int main(int argc, char* argv[]) {
                             auto end = std::chrono::high_resolution_clock::now();
                             std::chrono::duration<double> duration = end - start;
                             std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-                            outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Brute Force (Backtracking)" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+                            outputFile << "Nº palletes, Time Execution(µs)" << std::endl << pallets.size() << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
                         }
                         else if (algorithmAproach==3) {
@@ -121,7 +121,8 @@ int main(int argc, char* argv[]) {
                              auto end = std::chrono::high_resolution_clock::now();
                              std::chrono::duration<double> duration = end - start;
                              std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-                            outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Dynamic Programming" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+                            outputFile << "Nº palletes, Time Execution(µs)" << std::endl << pallets.size() << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+                            outputFile << "Nº palletes, Time Execution(µs)" << std::endl << pallets.size() << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
                          }else if (algorithmAproach==4) {
                              auto start = std::chrono::high_resolution_clock::now();
@@ -129,7 +130,7 @@ int main(int argc, char* argv[]) {
                              auto end = std::chrono::high_resolution_clock::now();
                              std::chrono::duration<double> duration = end - start;
                              std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
-                             outputFile << "Algotithm Aproach, Time Execution(µs)" << std::endl << "Greedy" << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
+                             outputFile << "Nº palletes, Time Execution(µs)" << std::endl << pallets.size() << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
                          }/*else if (algorithmAproach==5) {
 

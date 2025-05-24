@@ -12,7 +12,7 @@ tempos_execucao = []
 with open(caminho_csv, newline='', encoding='utf-8') as csvfile:
     leitor = csv.DictReader(csvfile)
     for linha in leitor:
-        tipos_execucao.append(linha['Algorithm Aproach'])
+        tipos_execucao.append(linha['Nª pallets'])
         tempos_execucao.append(float(linha['Time Execution(µs)']))
 
 # Criar gráfico de barras
