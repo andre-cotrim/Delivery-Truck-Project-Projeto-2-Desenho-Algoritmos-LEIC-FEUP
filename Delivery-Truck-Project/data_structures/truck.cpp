@@ -1,7 +1,4 @@
-/*#include "truck.h"
-#include <list>
-
-/************************* Truck  *************************#1#
+#include "truck.h"
 
 Truck::Truck() : maxWeight(0), currWeight(0), currProfit(0), pallets({}){}
 
@@ -31,6 +28,19 @@ bool Truck::add(pallet p) {
     }
     else {
         this->pallets.push_back(p);
+        this->currWeight += p.weight;
+        this->currProfit += p.profit;
+        return true;
+    }
+}
+
+bool Truck::addReverse(pallet p) {
+
+    if(this->currWeight + p.weight > this->maxWeight) {
+        return false;
+    }
+    else {
+        this->pallets.push_front(p);
         this->currWeight += p.weight;
         this->currProfit += p.profit;
         return true;
@@ -102,6 +112,6 @@ bool Truck::operator<=(const Truck& t) const {
 
 bool Truck::operator>=(const Truck& t) const {
     return *this > t || *this == t;
-}*/
+}
 
 
