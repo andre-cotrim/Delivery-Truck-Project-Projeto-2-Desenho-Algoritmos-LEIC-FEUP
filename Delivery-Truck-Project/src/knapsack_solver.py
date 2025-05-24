@@ -44,7 +44,7 @@ model.solve()
 
 end_time_secs = time.perf_counter()
 
-elapsed_time_micro_secs = (end_time_secs - start_time_secs) * 1_000_000
+elapsed_time_micro_secs = int((end_time_secs - start_time_secs) * 1_000_000)
 
 selected = [str(i) for i in range(n) if x[i].varValue > 0.5]
 total_profit = sum(profits[int(i)] for i in selected)
@@ -55,3 +55,9 @@ with open(sys.argv[3], 'a') as f:
     writer.writerow(["Brute Force"])
     writer.writerow(["MaxValue", "Time Execution(µs)"])
     writer.writerow([total_profit, elapsed_time_micro_secs])
+
+print(f"{'ID':<9} {'Profit':<14} {'Weight':<0}")
+print("-" * 40)
+
+# para ja esta assim
+# o melhor talvez seria ler de um ficheiro para escrever la (nesse ficheiro)
