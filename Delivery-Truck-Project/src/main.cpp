@@ -189,24 +189,22 @@ int main(int argc, char* argv[]) {
                         duration = end - start;
                         std::cout << "Max profit: " << maxProfit << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
                         outputFile << "Max profit, Time Execution(µs)" << std::endl << maxProfit << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
-                        std::cout << std::left << std::setw(10) << "ID" << std::setw(15) << "Profit" << std::setw(15) << "Weight" << "\n";
-                        outputFile << std::left << std::setw(10) << "ID" << std::setw(15) << "Profit" << std::setw(15) << "Weight" << "\n";
-                        std::cout << std::string(40, '-') << "\n";  // Divider
-                        outputFile << std::string(40, '-') << "\n";
+                        std::cout << std::left << std::setw(10) << "ID" << std::setw(10) << "Profit" << "Weight" << "\n";
+                        outputFile << "ID, Profit, Weight" << "\n";
+                        std::cout << std::string(30, '-') << "\n";  // Divider
 
                         for (const auto& p : truck.getPallets()) {
                             std::cout << std::left
                                         << std::setw(10) << p.id
-                                        << std::setw(15) << p.profit
-                                        << std::setw(15) << p.weight << "\n";
-                            outputFile << std::left
-                                        << std::setw(10) << p.id
-                                        << std::setw(15) << p.profit
-                                        << std::setw(15) << p.weight << "\n";
+                                        << std::setw(10) << p.profit
+                                        << p.weight << "\n";
+                            outputFile << p.id
+                                        << ", " << p.profit
+                                        << ", " << p.weight << "\n";
                         }
 
-                        std::cout << std::endl << std::endl;
-                        outputFile << std::endl << std::endl;
+                        std::cout << std::endl;
+                        outputFile << std::endl;
                         truck.reset();
                         pallets.clear();
                     }
