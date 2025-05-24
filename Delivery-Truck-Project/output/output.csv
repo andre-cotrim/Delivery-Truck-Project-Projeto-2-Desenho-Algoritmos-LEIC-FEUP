@@ -1,9 +1,228 @@
+Exhaustive (Brute-Force) Approach with Backtracking
 Max profit, Time Execution(µs)
-28, 84
+32, 364
 ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force)
+Max profit, Time Execution(µs)
+29, 83
+ID, Profit, Weight
+3, 10, 50
 5, 9, 33
-6, 7, 33
 7, 7, 11
-8, 2, 7
 9, 3, 3
+
+Exhaustive (Brute-Force) Approach with Backtracking
+Max profit, Time Execution(µs)
+32, 355
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force) Approach with Backtracking
+Max profit, Time Execution(µs)
+32, 339
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force) Approach with Backtracking
+Max profit, Time Execution(µs)
+32, 363
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force) Approach with Backtracking
+Max profit, Time Execution(µs)
+32, 350
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force) Approach with Backtracking
+Max profit, Time Execution(µs)
+32, 363
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force) Approach with Backtracking
+Max profit, Time Execution(µs)
+32, 346
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force) Approach with Backtracking
+Max profit, Time Execution(µs)
+32, 671
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force) Approach with Backtracking
+Max profit, Time Execution(µs)
+32, 354
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force) Approach with Backtracking
+Max profit, Time Execution(µs)
+32, 204
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force) Approach with Backtracking
+Max profit, Time Execution(µs)
+32, 276
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force) Approach with Backtracking
+Max profit, Time Execution(µs)
+32, 352
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force) Approach with Backtracking
+Max profit, Time Execution(µs)
+32, 337
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force) Approach with Backtracking
+Max profit, Time Execution(µs)
+32, 366
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force) Approach with Backtracking
+Max profit, Time Execution(µs)
+32, 359
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force)
+Max profit, Time Execution(µs)
+29, 72
+ID, Profit, Weight
+3, 10, 50
+5, 9, 33
+7, 7, 11
+9, 3, 3
+
+Exhaustive (Brute-Force)
+Max profit, Time Execution(µs)
+32, 2805
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force)
+Max profit, Time Execution(µs)
+32, 1849
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force)
+Max profit, Time Execution(µs)
+32, 3129
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force)
+Max profit, Time Execution(µs)
+32, 2570
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force)
+Max profit, Time Execution(µs)
+32, 2888
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
+
+Exhaustive (Brute-Force)
+Max profit, Time Execution(µs)
+32, 2486
+ID, Profit, Weight
+4, 25, 64
+11, 3, 18
+12, 2, 7
+13, 1, 6
+14, 1, 3
 

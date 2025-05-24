@@ -1,7 +1,6 @@
 #include <iostream>
 #include "parse.h"
 #include "../data_structures/truck.h"
-#include "bruteForceBacktracking.cpp"
 #include "dynamicProg.cpp"
 #include "greedy.cpp"
 #include "bruteForce.cpp"
@@ -14,8 +13,29 @@
 
 // Define a type for function pointers (no args, void return)
 
+int menuMode();
+int inputMode();
+
 //modo input
 int main(int argc, char* argv[]) {
+
+    if(argc == 1){
+        return menuMode();
+    }
+    else if(argc == 4){ // ./main truckfile palletsfile outputfile
+        return inputMode();
+    }
+    else{
+        return 1;
+    }
+    
+}
+
+int inputMode(){
+    return 0;
+}
+
+int menuMode() {
 
     std::string palletsFilePath, truckFilePath, outputFilePath;
     outputFilePath = "../output/output.csv";
@@ -28,7 +48,10 @@ int main(int argc, char* argv[]) {
     std::vector<std::string> algorithms = { "Exhaustive (Brute-Force)", 
         "Exhaustive (Brute-Force) Approach with Backtracking", 
         "Dynamic Programming Approach", 
-        "Approximation Algorithms (Greedy Approach)", 
+        "Approximation Algorithms (Greedy Unit Approach)",
+        "Approximation Algorithms (Greedy Profit Approach)",
+        "Approximation Algorithms (Greedy Weight Approach)",
+        "Approximation Algorithms (Greedy All Approach)",
         "Integer Linear Programming Algorithm (ILP)"};
 
     
@@ -79,11 +102,10 @@ int main(int argc, char* argv[]) {
                         }
 
                         std::string suffix = (dataSetNum < 10 ? "0" : "") + std::to_string(dataSetNum);
-                        std::string palletsFile = "../data/Pallets_"+ suffix +".csv";
-                        std::string truckFile = "../data/TruckAndPallets_" + suffix +".csv";
-                        truckFilePath = truckFile;
-                        palletsFilePath = palletsFile;
-                        if(!parse(palletsFile,truckFile, &truck, pallets)){
+                        palletsFilePath = "../data/Pallets_"+ suffix +".csv";
+                        truckFilePath = "../data/TruckAndPallets_" + suffix +".csv";
+
+                        if(!parse(palletsFilePath,truckFilePath, &truck, pallets)){
                             std::cerr << "Incapable of reading the input files" << std::endl;
                         }
                         else {
@@ -146,7 +168,7 @@ int main(int argc, char* argv[]) {
                         continue;
                     }
 
-                    int algorithmAproach = std::stoi(algorithmAproachString);
+                    int algorithmAproachInt = std::stoi(algorithmAproachString);
 
                     unsigned int maxProfit = 0;
 
@@ -156,33 +178,52 @@ int main(int argc, char* argv[]) {
 
                     std::chrono::time_point<std::chrono::high_resolution_clock> end;
 
-                    if (algorithmAproach <= 0 && algorithmAproach >= algorithms.size()) {
+                    std::string algorithmAproach;
+
+                    if (algorithmAproachInt <= 0 && algorithmAproachInt > algorithms.size()) {
                         throw std::runtime_error("input error");
                     }
+                    else{
+                        algorithmAproach = algorithms[algorithmAproachInt - 1];
+                    }
 
-                    else if(algorithmAproach < algorithms.size()) {
+                    if(algorithmAproachInt < algorithms.size()) {
 
-                        std::cout << algorithms[algorithmAproach - 1] << std::endl;
+                        std::cout << algorithmAproach << std::endl;
+                        outputFile << algorithmAproach << std::endl;
 
-                        if (algorithmAproach==1) {
+                        if (algorithmAproach == "Exhaustive (Brute-Force)") {
                             start = std::chrono::high_resolution_clock::now();
                             maxProfit = knapsackBF(truck,pallets);
                             end = std::chrono::high_resolution_clock::now();
 
-                        }else if (algorithmAproach==2) {
+                        }else if (algorithmAproach == "Exhaustive (Brute-Force) Approach with Backtracking") {
                             start = std::chrono::high_resolution_clock::now();
                             maxProfit = knapsackBT(truck,pallets);
                             end = std::chrono::high_resolution_clock::now();
                         }
-                        else if (algorithmAproach==3) {
+                        else if (algorithmAproach == "Dynamic Programming Approach") {
                             std::vector<pallet> palletsVector(pallets.begin(), pallets.end());
                             start = std::chrono::high_resolution_clock::now();
                             maxProfit = knapsackDP(truck, palletsVector);
                             end = std::chrono::high_resolution_clock::now();
 
-                        }else if (algorithmAproach==4) {
+                        }else if (algorithmAproach == "Approximation Algorithms (Greedy Unit Approach)") {
                             start = std::chrono::high_resolution_clock::now();
-                            maxProfit = GreedyKnapsack(truck,pallets);
+                            maxProfit = KnapsackGDUnit(truck,pallets);
+                            end = std::chrono::high_resolution_clock::now();
+                        }else if (algorithmAproach == "Approximation Algorithms (Greedy Profit Approach)") {
+                            start = std::chrono::high_resolution_clock::now();
+                            maxProfit = KnapsackGDProfit(truck,pallets);
+                            end = std::chrono::high_resolution_clock::now();
+                        }
+                        else if (algorithmAproach == "Approximation Algorithms (Greedy Weight Approach)") {
+                            start = std::chrono::high_resolution_clock::now();
+                            maxProfit = KnapsackGDWeight(truck,pallets);
+                            end = std::chrono::high_resolution_clock::now();
+                        }else if (algorithmAproach == "Approximation Algorithms (Greedy All Approach)") {
+                            start = std::chrono::high_resolution_clock::now();
+                            maxProfit = KnapsackGDAll(truck,pallets);
                             end = std::chrono::high_resolution_clock::now();
                         }
 
@@ -230,4 +271,3 @@ int main(int argc, char* argv[]) {
     outputFile.close();
     return 0;
 }
-
