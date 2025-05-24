@@ -25,6 +25,7 @@ add_executable(Delivery-Truck-Project
         src/bruteForceBacktracking.cpp
         src/bruteForce.cpp
         src/dynamicProg.cpp
+        src/ilp.cpp
 )
 
 #add_definitions(-D_ITERATOR_DEBUG_LEVEL=0)

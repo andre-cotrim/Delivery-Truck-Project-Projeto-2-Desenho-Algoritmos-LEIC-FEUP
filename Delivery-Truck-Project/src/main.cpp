@@ -7,7 +7,9 @@
 #include "bruteForce.cpp"
 #include <chrono>
 #include <fstream>
+#include "ilp.cpp"
 #include <iomanip>
+
 
 void erromensage() {
     std::cerr << "Uso incorreto. O formato correto é:\n";
@@ -22,6 +24,9 @@ void erromensage() {
 //modo input
 int main(int argc, char* argv[]) {
 
+    std::string outputFilePath = "../output/output.csv";
+    std::string truckInputPath;
+    std::string palletInputPath;
     std::ofstream outputFile("../output/output.csv");
     if (!outputFile.is_open()) {
         std::cerr << "Failed to open output file." << std::endl;
@@ -52,6 +57,8 @@ int main(int argc, char* argv[]) {
                             std::string suffix = (dataSetNum < 10 ? "0" : "") + std::to_string(dataSetNum);
                             palletsFile = "../data/Pallets_"+ suffix +".csv";
                             truckFile = "../data/TruckAndPallets_" + suffix +".csv";
+                            truckInputPath = truckFile;
+                            palletInputPath = palletsFile;
                             if(!parse(palletsFile,truckFile, &truck, pallets)){
                                 std::cerr << "incapaz de ler os ficheiros de input" << std::endl;
                             }
@@ -72,6 +79,8 @@ int main(int argc, char* argv[]) {
                 std::cin >> truckPath; std::cout << std::endl;
                 std::cout << "Write the path(relative or absolute) to the file with the pallets file:";
                 std::cin >> palletPath;
+                truckInputPath = truckFile;
+                palletInputPath = palletPath;
                 if(!parse(palletPath,truckPath, &truck, pallets)){
                     std::cerr << "incapaz de ler os ficheiros de input" << std::endl;
                 }
@@ -131,9 +140,12 @@ int main(int argc, char* argv[]) {
                              std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
                              outputFile << "Nº palletes, Time Execution(µs)" << std::endl << pallets.size() << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
-                         }/*else if (algorithmAproach==5) {
-
-                         }*/
+                         }else if (algorithmAproach==5) {
+                            int error = ilp(truckInputPath, palletInputPath, outputFilePath);
+                            if(error){
+                                std::cout << "There was an error during the algorithm" << std::endl;
+                            }
+                         }
                         std::cout << std::left << std::setw(10) << "ID" << std::setw(15) << "Profit" << std::setw(15) << "Weight" << "\n";
                         std::cout << std::string(40, '-') << "\n";  // Divider
                         for (const auto& p : truck.getPallets()) {
@@ -157,6 +169,7 @@ int main(int argc, char* argv[]) {
             std::cout << "Invalid input" << std::endl;
         }
     }
+
     outputFile.close();
     return 0;
 }
