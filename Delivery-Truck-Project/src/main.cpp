@@ -122,7 +122,6 @@ int main(int argc, char* argv[]) {
                              std::chrono::duration<double> duration = end - start;
                              std::cout << "Max profit: " << max << std::endl <<  "Time execution: " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count()  << " µs" << std::endl;
                             outputFile << "Nº palletes, Time Execution(µs)" << std::endl << pallets.size() << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
-                            outputFile << "Nº palletes, Time Execution(µs)" << std::endl << pallets.size() << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
                          }else if (algorithmAproach==4) {
                              auto start = std::chrono::high_resolution_clock::now();
@@ -133,9 +132,6 @@ int main(int argc, char* argv[]) {
                              outputFile << "Nº palletes, Time Execution(µs)" << std::endl << pallets.size() << ", " << std::chrono::duration_cast<std::chrono::microseconds>(duration).count() << std::endl;
 
                          }/*else if (algorithmAproach==5) {
-
-                         }
-                         else if (algorithmAproach==6){
 
                          }*/
                         std::cout << std::left << std::setw(10) << "ID" << std::setw(15) << "Profit" << std::setw(15) << "Weight" << "\n";
