@@ -48,10 +48,15 @@ elapsed_time_micro_secs = int((end_time_secs - start_time_secs) * 1_000_000)
 selected = [str(i) for i in range(n) if x[i].varValue > 0.5]
 total_profit = sum(pallets[int(i)].profit for i in selected)
 
+
+
 # Write result to output file -- with a system call ---- open(sys.argv[2], 'r') as f
 with open(sys.argv[3], 'a', newline='') as f:
     
-    f.write("Integer Linear Programming Algorithm (ILP)\n")
+    print("Integer Linear Programming Algorithm (ILP)")
+    f.write("Integer Linear Programming Algorithm (ILP)")
+    print(f"Max profit: {total_profit}")
+    print(f"Time execution: {elapsed_time_micro_secs} µs")
     f.write("MaxValue, Time Execution(µs)\n")
     f.write(f"{total_profit}, {elapsed_time_micro_secs}\n")
     f.write("ID, Profit, Weight\n")
