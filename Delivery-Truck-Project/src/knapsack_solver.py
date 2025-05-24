@@ -4,6 +4,7 @@ from pulp import LpProblem, LpMaximize, LpVariable, lpSum
 import sys
 import csv
 import time
+
 # import pandas as pd
 #
 # df = pd.read_csv(sys.argv[3], header=None)  # Load CSV without assuming headers
@@ -49,7 +50,7 @@ selected = [str(i) for i in range(n) if x[i].varValue > 0.5]
 total_profit = sum(profits[int(i)] for i in selected)
 
 # Write result to output file -- with a system call ---- open(sys.argv[2], 'r') as f
-with open(sys.argv[3], 'w') as f:
+with open(sys.argv[3], 'a') as f:
     writer = csv.writer(f)
     writer.writerow(["Brute Force"])
     writer.writerow(["MaxValue", "Time Execution(µs)"])
