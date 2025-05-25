@@ -1,13 +1,4 @@
-//
-// Created by Manuel Pedro on 13/05/2025.
-//
-#include <iostream>
-
-#include "../data_structures/truck.h"
-#include <vector>
-
-
-
+#include "dynamicProg.h"
 
 unsigned int knapsackDP(Truck &truck, std::vector<pallet>& pallets) {
   std::vector<std::vector<double>> matrix(pallets.size()+1, std::vector<double>(truck.getMaxWeight()+1, 0));
