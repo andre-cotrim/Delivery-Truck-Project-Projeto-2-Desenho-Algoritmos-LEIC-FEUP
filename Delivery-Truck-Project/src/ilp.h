@@ -19,7 +19,7 @@
  * @return int The return code from the system call. 0 if successful, non-zero otherwise.
  * 
  * Time Complexity --> O(n^2) in the worst case (it is just a way of optimizing the problem, not a way of solving it in a better time complexity all the time). The amortized complexity would depend on the underlying algorithm used
- * Space Complexity --> O(n * m) if a matrix is used or O(2^n) in the worst case if the stategy is branch and bound (the pallet list or vector of size n)
+ * Space Complexity --> O(n * m) if a matrix is used, O(2^n) or O(2^n * n) in the worst case if the strategy is branch and bound (the pallet list or vector of size n)
  */
 int ilp(const std::string& truckInput, const std::string& palletsInput, const std::string& output);
 
