@@ -10,6 +10,7 @@
 #include "ilp.h"
 
 int main(int argc, char* argv[]) {
+
     std::string palletsFilePath, truckFilePath, outputFilePath;
     outputFilePath = "../output/output.csv";
     std::ofstream outputFile("../output/output.csv");

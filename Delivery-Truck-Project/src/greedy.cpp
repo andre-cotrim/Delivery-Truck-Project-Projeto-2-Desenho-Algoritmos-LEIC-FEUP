@@ -65,37 +65,3 @@ double KnapsackGDUnit(Truck& t, std::list<pallet>& pallets) {
 
     return KnapsackGD(t, pallets, biggerUnit);
 }
-
-/*TEST(GREEDY_a, GREEDY_SUIT) {
-
-    std::vector<double> Profits = {60, 100, 120};
-    std::vector<double> weights = {10, 20, 30};
-
-    std::list<pallet> pallets;
-    // std::vector<double>::size_type
-    for(int i = 0; i < Profits.size(); i++) {
-        pallets.push_back({i, Profits[i], weights[i]});
-    }
-
-    Truck t = Truck(50);
-
-    EXPECT_NEAR(GreedyUnitKnapsack(t, pallets), 160.0, 0.00001);
-
-}
-
-TEST(GREEDY_b, GREEDY_SUIT) {
-
-    std::vector<double> Profits = {10, 5, 15, 7, 6, 18, 3};
-    std::vector<double> weights = {2, 3, 5, 7, 1, 4, 1};
-
-    std::list<pallet> pallets;
-    // std::vector<double>::size_type
-    for(int i = 0; i < Profits.size(); i++) {
-        pallets.push_back({i, Profits[i], weights[i]});
-    }
-
-    Truck t = Truck(15);
-
-    EXPECT_NEAR(GreedyUnitKnapsack(t, pallets), 52.0, 0.00001);
-
-}*/
