@@ -1,0 +1,23 @@
+\doxysection{brute\+Force.\+h}
+\hypertarget{brute_force_8h_source}{}\label{brute_force_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#include\ "{}../data\_structures/truck.h"{}}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <limits.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#ifndef\ \_BF\_H\_}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ \_BF\_H\_}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00022\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ knapsackBruteForce(\textcolor{keyword}{const}\ std::vector<pallet>\&\ pallets,\ \mbox{\hyperlink{class_truck}{Truck}}\ \&truck,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ n,\ std::vector<bool>\&\ usedItems,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ \&maxValue);}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00031\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ knapsackBF(\mbox{\hyperlink{class_truck}{Truck}}\ \&truck,\ std::list<pallet>\&\ palletsList);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00048\ \textcolor{keywordtype}{void}\ knapsackRec(\textcolor{keyword}{const}\ std::vector<pallet>\&\ pallets,\ \mbox{\hyperlink{class_truck}{Truck}}\ \&truck,\textcolor{keywordtype}{int}\ n,\ \textcolor{keywordtype}{int}\ currentIndex,\ std::vector<bool>\&\ currentItems,\ \textcolor{keywordtype}{int}\&\ maxValue,\ std::vector<bool>\&\ usedItems,\ \textcolor{keywordtype}{int}\ \&usedPallets);}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00057\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ knapsackBT(\mbox{\hyperlink{class_truck}{Truck}}\ \&truck,\ std::list<pallet>\&\ palletsList);}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

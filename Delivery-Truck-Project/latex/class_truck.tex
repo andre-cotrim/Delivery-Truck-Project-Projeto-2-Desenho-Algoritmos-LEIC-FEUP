@@ -1,0 +1,312 @@
+\doxysection{Truck Class Reference}
+\hypertarget{class_truck}{}\label{class_truck}\index{Truck@{Truck}}
+
+
+Represents a truck that can carry pallets up to a maximum weight.  
+
+
+
+
+{\ttfamily \#include $<$truck.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_truck_a87e358bca8fe34e6299c6ff233afb08b}\label{class_truck_a87e358bca8fe34e6299c6ff233afb08b} 
+{\bfseries Truck} ()
+\begin{DoxyCompactList}\small\item\em Default constructor initializing with zero max weight. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_truck_a62e86cb35195237146c64790d940daaf}{Truck}} (double max\+Weight)
+\begin{DoxyCompactList}\small\item\em Constructs a truck with a specified maximum weight. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{class_truck_a551a1af8967fcd4906eb1589865f91ca}{get\+Curr\+Weight}} () const
+\begin{DoxyCompactList}\small\item\em Gets the current weight of the truck\textquotesingle{}s load. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{class_truck_a04bc046e4a35cbf928d9bf6fa6b897b2}{get\+Curr\+Profit}} () const
+\begin{DoxyCompactList}\small\item\em Gets the current profit from the truck\textquotesingle{}s load. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{class_truck_a01468485bc9c1b8bec475bca0828b109}{get\+Max\+Weight}} () const
+\begin{DoxyCompactList}\small\item\em Gets the maximum weight capacity of the truck. \end{DoxyCompactList}\item 
+std\+::list$<$ \mbox{\hyperlink{structpallet}{pallet}} $>$ \mbox{\hyperlink{class_truck_a8d0c292afa48696fd6f8b898d4071fc4}{get\+Pallets}} () const
+\begin{DoxyCompactList}\small\item\em Gets the list of pallets currently loaded on the truck. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_truck_aedc20e973e9de95c2190e8265e452e7b}{add}} (\mbox{\hyperlink{structpallet}{pallet}} p)
+\begin{DoxyCompactList}\small\item\em Attempts to add a pallet to the truck and updates the current profit and weight.. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_truck_acdac64c7d6ada4b277dd9be5e4f13e74}{add\+Reverse}} (\mbox{\hyperlink{structpallet}{pallet}} p)
+\begin{DoxyCompactList}\small\item\em Attempts to add a pallet to the front of the truck and updates the current profit and weight.. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_truck_a3fb2e0aad91396d2df10dec07617797c}{remove}} (int id)
+\begin{DoxyCompactList}\small\item\em Removes a pallet from the truck based on its ID and updates the current profit and weight.. \end{DoxyCompactList}\item 
+\Hypertarget{class_truck_a9849295263f0b379f784d2bae7ca530e}\label{class_truck_a9849295263f0b379f784d2bae7ca530e} 
+void {\bfseries reset} ()
+\begin{DoxyCompactList}\small\item\em Clears all pallets from the truck and resets weight and profit to 0. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structpallet}{pallet}} \mbox{\hyperlink{class_truck_ad507f216b3638c43bb95d307f4e8ab9b}{pop\+\_\+back}} ()
+\begin{DoxyCompactList}\small\item\em Removes and returns the last pallet in the truck and updates the current profit and weight. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_truck_a3546190ca5e4dd06e7d5746ee6ef4d73}{operator==}} (const \mbox{\hyperlink{class_truck}{Truck}} \&t) const
+\begin{DoxyCompactList}\small\item\em Equality comparison operator. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_truck_a5066afe52fc571ef4785b44e89927cbf}{operator$<$}} (const \mbox{\hyperlink{class_truck}{Truck}} \&t) const
+\begin{DoxyCompactList}\small\item\em Less-\/than comparison operator. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_truck_a289f162c7c3715f4d76caff64d8292ab}{operator$>$}} (const \mbox{\hyperlink{class_truck}{Truck}} \&t) const
+\begin{DoxyCompactList}\small\item\em Greater-\/than comparison operator. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_truck_ac0a009ee540b1c842c5ea6a29305af6c}{operator$<$=}} (const \mbox{\hyperlink{class_truck}{Truck}} \&t) const
+\begin{DoxyCompactList}\small\item\em Less-\/than or equal comparison operator. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_truck_a383a316b90b05057b0399edb54d4fd14}{operator$>$=}} (const \mbox{\hyperlink{class_truck}{Truck}} \&t) const
+\begin{DoxyCompactList}\small\item\em Greater-\/than or equal comparison operator. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a truck that can carry pallets up to a maximum weight. 
+
+This class provides functionality to manage pallets within the truck, including adding, removing, and comparing trucks based on total profit and weight. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_truck_a62e86cb35195237146c64790d940daaf}\index{Truck@{Truck}!Truck@{Truck}}
+\index{Truck@{Truck}!Truck@{Truck}}
+\doxysubsubsection{\texorpdfstring{Truck()}{Truck()}}
+{\footnotesize\ttfamily \label{class_truck_a62e86cb35195237146c64790d940daaf} 
+Truck\+::\+Truck (\begin{DoxyParamCaption}\item[{double}]{max\+Weight}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Constructs a truck with a specified maximum weight. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em max\+Weight} & Maximum weight capacity for the truck. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_truck_aedc20e973e9de95c2190e8265e452e7b}\index{Truck@{Truck}!add@{add}}
+\index{add@{add}!Truck@{Truck}}
+\doxysubsubsection{\texorpdfstring{add()}{add()}}
+{\footnotesize\ttfamily \label{class_truck_aedc20e973e9de95c2190e8265e452e7b} 
+bool Truck\+::add (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structpallet}{pallet}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Attempts to add a pallet to the truck and updates the current profit and weight.. 
+
+Adds the pallet to the back of the truck\textquotesingle{}s pallet list if the total weight does not exceed the maximum.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & The pallet to be added. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the pallet was added successfully, false otherwise. 
+\end{DoxyReturn}
+\begin{DoxySeeAlso}{See also}
+\doxylink{structpallet}{pallet} 
+\end{DoxySeeAlso}
+\Hypertarget{class_truck_acdac64c7d6ada4b277dd9be5e4f13e74}\index{Truck@{Truck}!addReverse@{addReverse}}
+\index{addReverse@{addReverse}!Truck@{Truck}}
+\doxysubsubsection{\texorpdfstring{addReverse()}{addReverse()}}
+{\footnotesize\ttfamily \label{class_truck_acdac64c7d6ada4b277dd9be5e4f13e74} 
+bool Truck\+::add\+Reverse (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structpallet}{pallet}}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Attempts to add a pallet to the front of the truck and updates the current profit and weight.. 
+
+Similar to \doxylink{class_truck_aedc20e973e9de95c2190e8265e452e7b}{add()}, but places the pallet at the front of the pallet list.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & The pallet to be added. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the pallet was added successfully, false otherwise. 
+\end{DoxyReturn}
+\begin{DoxySeeAlso}{See also}
+\doxylink{structpallet}{pallet} 
+\end{DoxySeeAlso}
+\Hypertarget{class_truck_a04bc046e4a35cbf928d9bf6fa6b897b2}\index{Truck@{Truck}!getCurrProfit@{getCurrProfit}}
+\index{getCurrProfit@{getCurrProfit}!Truck@{Truck}}
+\doxysubsubsection{\texorpdfstring{getCurrProfit()}{getCurrProfit()}}
+{\footnotesize\ttfamily \label{class_truck_a04bc046e4a35cbf928d9bf6fa6b897b2} 
+double Truck\+::get\+Curr\+Profit (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets the current profit from the truck\textquotesingle{}s load. 
+
+\begin{DoxyReturn}{Returns}
+Current total profit. 
+\end{DoxyReturn}
+\Hypertarget{class_truck_a551a1af8967fcd4906eb1589865f91ca}\index{Truck@{Truck}!getCurrWeight@{getCurrWeight}}
+\index{getCurrWeight@{getCurrWeight}!Truck@{Truck}}
+\doxysubsubsection{\texorpdfstring{getCurrWeight()}{getCurrWeight()}}
+{\footnotesize\ttfamily \label{class_truck_a551a1af8967fcd4906eb1589865f91ca} 
+double Truck\+::get\+Curr\+Weight (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets the current weight of the truck\textquotesingle{}s load. 
+
+\begin{DoxyReturn}{Returns}
+Current weight. 
+\end{DoxyReturn}
+\Hypertarget{class_truck_a01468485bc9c1b8bec475bca0828b109}\index{Truck@{Truck}!getMaxWeight@{getMaxWeight}}
+\index{getMaxWeight@{getMaxWeight}!Truck@{Truck}}
+\doxysubsubsection{\texorpdfstring{getMaxWeight()}{getMaxWeight()}}
+{\footnotesize\ttfamily \label{class_truck_a01468485bc9c1b8bec475bca0828b109} 
+double Truck\+::get\+Max\+Weight (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets the maximum weight capacity of the truck. 
+
+\begin{DoxyReturn}{Returns}
+Maximum weight. 
+\end{DoxyReturn}
+\Hypertarget{class_truck_a8d0c292afa48696fd6f8b898d4071fc4}\index{Truck@{Truck}!getPallets@{getPallets}}
+\index{getPallets@{getPallets}!Truck@{Truck}}
+\doxysubsubsection{\texorpdfstring{getPallets()}{getPallets()}}
+{\footnotesize\ttfamily \label{class_truck_a8d0c292afa48696fd6f8b898d4071fc4} 
+std\+::list$<$ \mbox{\hyperlink{structpallet}{pallet}} $>$ Truck\+::get\+Pallets (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets the list of pallets currently loaded on the truck. 
+
+\begin{DoxyReturn}{Returns}
+A list of pallets. 
+\end{DoxyReturn}
+\Hypertarget{class_truck_a5066afe52fc571ef4785b44e89927cbf}\index{Truck@{Truck}!operator$<$@{operator$<$}}
+\index{operator$<$@{operator$<$}!Truck@{Truck}}
+\doxysubsubsection{\texorpdfstring{operator$<$()}{operator<()}}
+{\footnotesize\ttfamily \label{class_truck_a5066afe52fc571ef4785b44e89927cbf} 
+bool Truck\+::operator$<$ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_truck}{Truck}} \&}]{t}{}\end{DoxyParamCaption}) const}
+
+
+
+Less-\/than comparison operator. 
+
+\doxylink{class_truck}{Truck} A is less than \doxylink{class_truck}{Truck} B if\+:
+\begin{DoxyEnumerate}
+\item A has less profit, or
+\item Equal profit but more pallets, or
+\item Equal profit and pallets, but more weight.
+\end{DoxyEnumerate}
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & The truck to compare against. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if this truck is considered less, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{class_truck_ac0a009ee540b1c842c5ea6a29305af6c}\index{Truck@{Truck}!operator$<$=@{operator$<$=}}
+\index{operator$<$=@{operator$<$=}!Truck@{Truck}}
+\doxysubsubsection{\texorpdfstring{operator$<$=()}{operator<=()}}
+{\footnotesize\ttfamily \label{class_truck_ac0a009ee540b1c842c5ea6a29305af6c} 
+bool Truck\+::operator$<$= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_truck}{Truck}} \&}]{t}{}\end{DoxyParamCaption}) const}
+
+
+
+Less-\/than or equal comparison operator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & The truck to compare against. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if this truck is less than or equal, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{class_truck_a3546190ca5e4dd06e7d5746ee6ef4d73}\index{Truck@{Truck}!operator==@{operator==}}
+\index{operator==@{operator==}!Truck@{Truck}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily \label{class_truck_a3546190ca5e4dd06e7d5746ee6ef4d73} 
+bool Truck\+::operator== (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_truck}{Truck}} \&}]{t}{}\end{DoxyParamCaption}) const}
+
+
+
+Equality comparison operator. 
+
+Trucks are considered equal if their profit, pallet count, and weight are equal.
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & The truck to compare against. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if equal, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{class_truck_a289f162c7c3715f4d76caff64d8292ab}\index{Truck@{Truck}!operator$>$@{operator$>$}}
+\index{operator$>$@{operator$>$}!Truck@{Truck}}
+\doxysubsubsection{\texorpdfstring{operator$>$()}{operator>()}}
+{\footnotesize\ttfamily \label{class_truck_a289f162c7c3715f4d76caff64d8292ab} 
+bool Truck\+::operator$>$ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_truck}{Truck}} \&}]{t}{}\end{DoxyParamCaption}) const}
+
+
+
+Greater-\/than comparison operator. 
+
+Inverse of operator\texorpdfstring{$<$}{<}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & The truck to compare against. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if this truck is considered greater, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{class_truck_a383a316b90b05057b0399edb54d4fd14}\index{Truck@{Truck}!operator$>$=@{operator$>$=}}
+\index{operator$>$=@{operator$>$=}!Truck@{Truck}}
+\doxysubsubsection{\texorpdfstring{operator$>$=()}{operator>=()}}
+{\footnotesize\ttfamily \label{class_truck_a383a316b90b05057b0399edb54d4fd14} 
+bool Truck\+::operator$>$= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_truck}{Truck}} \&}]{t}{}\end{DoxyParamCaption}) const}
+
+
+
+Greater-\/than or equal comparison operator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & The truck to compare against. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if this truck is greater than or equal, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{class_truck_ad507f216b3638c43bb95d307f4e8ab9b}\index{Truck@{Truck}!pop\_back@{pop\_back}}
+\index{pop\_back@{pop\_back}!Truck@{Truck}}
+\doxysubsubsection{\texorpdfstring{pop\_back()}{pop\_back()}}
+{\footnotesize\ttfamily \label{class_truck_ad507f216b3638c43bb95d307f4e8ab9b} 
+\mbox{\hyperlink{structpallet}{pallet}} Truck\+::pop\+\_\+back (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Removes and returns the last pallet in the truck and updates the current profit and weight. 
+
+\begin{DoxyReturn}{Returns}
+The last pallet from the truck. 
+\end{DoxyReturn}
+\Hypertarget{class_truck_a3fb2e0aad91396d2df10dec07617797c}\index{Truck@{Truck}!remove@{remove}}
+\index{remove@{remove}!Truck@{Truck}}
+\doxysubsubsection{\texorpdfstring{remove()}{remove()}}
+{\footnotesize\ttfamily \label{class_truck_a3fb2e0aad91396d2df10dec07617797c} 
+bool Truck\+::remove (\begin{DoxyParamCaption}\item[{int}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Removes a pallet from the truck based on its ID and updates the current profit and weight.. 
+
+Searches for a pallet with the given ID and removes it if found.
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The ID of the pallet to remove. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if a pallet was removed, false if not found. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/\+Users/miguelsouto/\+Documents/\+DA/\+Project 2/\+Delivery-\/\+Truck-\/\+Project/\+Delivery-\/\+Truck-\/\+Project/\+Delivery-\/\+Truck-\/\+Project/data\+\_\+structures/truck.\+h\item 
+/\+Users/miguelsouto/\+Documents/\+DA/\+Project 2/\+Delivery-\/\+Truck-\/\+Project/\+Delivery-\/\+Truck-\/\+Project/\+Delivery-\/\+Truck-\/\+Project/data\+\_\+structures/truck.\+cpp\end{DoxyCompactItemize}
