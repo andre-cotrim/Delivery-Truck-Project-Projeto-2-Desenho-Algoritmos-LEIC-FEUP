@@ -25,7 +25,7 @@
 
 function initResizable(treeview) {
   let sidenav,navtree,content,header,footer,barWidth=6;
-  const RESIZE_COOKIE_NAME = ''+'width';
+  const RESIZE_COOKIE_NAME = '85fe94dddf165f44ed4872b508947595_'+'width';
 
   function resizeWidth() {
     const sidenavWidth = $(sidenav).outerWidth();

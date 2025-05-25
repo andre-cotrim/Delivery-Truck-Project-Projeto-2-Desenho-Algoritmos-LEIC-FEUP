@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include "../data_structures/truck.h"
 #include <string>
+
 /**
  * @brief Solves the Knapsack problem using a Python ILP solver.
  *
@@ -20,6 +21,9 @@
  * 
  * Time Complexity --> O(n^2) in the worst case (it is just a way of optimizing the problem, not a way of solving it in a better time complexity all the time). The amortized complexity would depend on the underlying algorithm used
  * Space Complexity --> O(n * m) if a matrix is used, O(2^n) or O(2^n * n) in the worst case if the strategy is branch and bound (the pallet list or vector of size n)
+ * 
+ * Maximize: sum(profit[i]) (i in selected)​
+ * Restriction sum(weight[i]) < maxWeight (i in selected)
  */
 int ilp(const std::string& truckInput, const std::string& palletsInput, const std::string& output);
 

@@ -27,7 +27,7 @@ function initNavTree(toroot,relpath) {
   let navTreeSubIndices = [];
   const ARROW_DOWN = '&#9660;';
   const ARROW_RIGHT = '&#9658;';
-  const NAVPATH_COOKIE_NAME = ''+'navpath';
+  const NAVPATH_COOKIE_NAME = '85fe94dddf165f44ed4872b508947595_'+'navpath';
 
   const getData = function(varName) {
     const i = varName.lastIndexOf('/');

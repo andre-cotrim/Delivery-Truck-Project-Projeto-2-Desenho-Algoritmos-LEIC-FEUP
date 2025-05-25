@@ -22,7 +22,7 @@
 
  @licend  The above is the entire license notice for the JavaScript code in this file
  */
-const SEARCH_COOKIE_NAME = ''+'search_grp';
+const SEARCH_COOKIE_NAME = '85fe94dddf165f44ed4872b508947595_'+'search_grp';
 
 const searchResults = new SearchResults();
 
