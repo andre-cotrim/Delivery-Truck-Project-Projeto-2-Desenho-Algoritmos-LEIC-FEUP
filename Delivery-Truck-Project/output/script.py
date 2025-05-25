@@ -13,7 +13,7 @@ tempos_execucao = []
 with open(caminho_csv, newline='', encoding='utf-8') as csvfile:
     leitor = csv.DictReader(csvfile)
     for linha in leitor:
-        n_pallets.append(linha['Nª pallets'])
+        n_pallets.append(linha['Nº pallets'])
         tempos_execucao.append(float(linha['Time Execution']))
 
 # Converter n_pallets para int se necessário
