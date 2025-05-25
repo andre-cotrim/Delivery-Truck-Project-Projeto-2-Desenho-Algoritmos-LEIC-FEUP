@@ -9,71 +9,7 @@
 #include "bruteForce.h"
 #include "ilp.h"
 
-//ver melhor isto depois
-
-// Define a type for function pointers (no args, void return)
-
-int menuMode();
-int inputMode();
-
-/**
- * @brief Entry point of the program. Determines execution mode based on command-line arguments.
- *
- * This function checks the number of command-line arguments and chooses the appropriate
- * execution mode:
- * - If no arguments are provided (`argc == 1`), it enters interactive menu mode.
- * - If three arguments are provided (`argc == 4`), it enters input mode using file-based input/output.
- * - Any other number of arguments results in an error code return.
- *
- * @param argc The number of command-line arguments.
- * @param argv The array of command-line arguments.
- *
- * @return An integer status code:
- *         - The return value from `menuMode()` if in menu mode.
- *         - The return value from `inputMode()` if in input mode.
- *         - 1 if the argument pattern is invalid.
- */
 int main(int argc, char* argv[]) {
-
-    if(argc == 1){
-        return menuMode();
-    }
-    else if(argc == 4){ // ./main truckfile palletsfile outputfile
-        return inputMode();
-    }
-    else{
-        return 1;
-    }
-    
-}
-
-int inputMode(){
-    return 0;
-}
-
-/**
- * @brief Runs the interactive menu-based mode of the program.
- *
- * This function provides a command-line interface for users to:
- * - Select input files for truck and pallet data either from pre-defined datasets or by entering file paths.
- * - Choose an algorithm to solve the knapsack problem, including exact and approximation methods.
- * - Display and export results, including selected pallets, maximum profit, and execution time.
- *
- * The results are written to `../output/output.csv` and displayed on the console.
- * Algorithms available include:
- * - Brute-force
- * - Brute-force with backtracking
- * - Dynamic programming
- * - Various greedy approximations
- * - Integer Linear Programming (ILP)
- *
- * @return int Always returns 0 upon exit.
- *
- * @note Prompts the user to reset or re-enter input upon invalid entries.
- * @note Requires successful parsing of both truck and pallet data before proceeding to algorithm selection.
- * @note Results for non-ILP algorithms are exported in CSV format; ILP results are handled by the `ilp()` function.
- */
-int menuMode() {
 
     std::string palletsFilePath, truckFilePath, outputFilePath;
     outputFilePath = "../output/output.csv";
