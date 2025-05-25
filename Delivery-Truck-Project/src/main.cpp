@@ -9,34 +9,7 @@
 #include "bruteForce.h"
 #include "ilp.h"
 
-//ver melhor isto depois
-
-// Define a type for function pointers (no args, void return)
-
-int menuMode();
-int inputMode();
-
-//modo input
 int main(int argc, char* argv[]) {
-
-    if(argc == 1){
-        return menuMode();
-    }
-    else if(argc == 4){ // ./main truckfile palletsfile outputfile
-        return inputMode();
-    }
-    else{
-        return 1;
-    }
-    
-}
-
-int inputMode(){
-    return 0;
-}
-
-int menuMode() {
-
     std::string palletsFilePath, truckFilePath, outputFilePath;
     outputFilePath = "../output/output.csv";
     std::ofstream outputFile("../output/output.csv");
