@@ -5,7 +5,6 @@
 #ifndef _DP_H_
 #define _DP_H_
 
-
 /**
  * @brief Solves the 0/1 Knapsack problem for loading pallets into a truck to maximize profit.
  *
@@ -23,8 +22,8 @@
  *
  * @note If a pallet cannot be added to the truck (e.g., due to weight constraints during backtracking),
  * an error message will be printed to the console.
-/**
-* Time Complexity  --> Θ(n × W) (A full DP table of size (n+1) × (W+1) is always computed,making both the best-case and worst-case time complexity Θ(n × W))
+ *
+ * Time Complexity  --> Θ(n × W) (A full DP table of size (n+1) × (W+1) is always computed,making both the best-case and worst-case time complexity Θ(n × W))
  * Space Complexity --> Θ(n × W) (includes the DP matrix)
  */
 unsigned int knapsackDP(Truck &truck, std::vector<pallet>& pallets);
