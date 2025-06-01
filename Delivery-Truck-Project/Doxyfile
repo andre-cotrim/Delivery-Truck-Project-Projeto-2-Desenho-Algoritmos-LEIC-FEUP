@@ -1,0 +1,6 @@
+INPUT = ./src ./data_structures
+FILE_PATTERNS = *.h *.py
+RECURSIVE = YES
+GENERATE_HTML = YES
+GENERATE_LATEX = NO
+EXTRACT_ALL = YES
